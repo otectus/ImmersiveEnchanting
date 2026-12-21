@@ -35,10 +35,22 @@
       "immersive_enchanting:rune/miss"
     ]
   },
+  "rune.stray": {
+    "subtitle": "immersive_enchanting.subtitle.rune.stray",
+    "sounds": [
+      "immersive_enchanting:rune/stray"
+    ]
+  },
   "rune.hold_pulse": {
     "subtitle": "immersive_enchanting.subtitle.rune.hold_pulse",
     "sounds": [
       "immersive_enchanting:rune/hold_pulse"
+    ]
+  },
+  "rune.hold_release": {
+    "subtitle": "immersive_enchanting.subtitle.rune.hold_release",
+    "sounds": [
+      "immersive_enchanting:rune/hold_release"
     ]
   },
   "ritual.success": {
@@ -63,6 +75,48 @@
     "subtitle": "immersive_enchanting.subtitle.ritual.failure",
     "sounds": [
       "immersive_enchanting:ritual/failure"
+    ]
+  },
+  "table.place_item": {
+    "subtitle": "immersive_enchanting.subtitle.table.place_item",
+    "sounds": [
+      "immersive_enchanting:table/place_item"
+    ]
+  },
+  "table.place_book": {
+    "subtitle": "immersive_enchanting.subtitle.table.place_book",
+    "sounds": [
+      "immersive_enchanting:table/place_book"
+    ]
+  },
+  "table.seat_fuel": {
+    "subtitle": "immersive_enchanting.subtitle.table.seat_fuel",
+    "sounds": [
+      "immersive_enchanting:table/seat_fuel"
+    ]
+  },
+  "table.take": {
+    "subtitle": "immersive_enchanting.subtitle.table.take",
+    "sounds": [
+      "immersive_enchanting:table/take"
+    ]
+  },
+  "table.page": {
+    "subtitle": "immersive_enchanting.subtitle.table.page",
+    "sounds": [
+      "immersive_enchanting:table/page"
+    ]
+  },
+  "table.bookmark": {
+    "subtitle": "immersive_enchanting.subtitle.table.bookmark",
+    "sounds": [
+      "immersive_enchanting:table/bookmark"
+    ]
+  },
+  "table.seal": {
+    "subtitle": "immersive_enchanting.subtitle.table.seal",
+    "sounds": [
+      "immersive_enchanting:table/seal"
     ]
   }
 }

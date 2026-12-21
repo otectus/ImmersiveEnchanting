@@ -1,7 +1,71 @@
 # Changelog
 
-All notable changes to Immersive Enchanting are recorded here. The format follows
+All notable changes to Immersive Enchantment are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased] - The Living Grimoire
+
+Immersive Enchantment is the successor name for Immersive Enchanting. Replace the old JAR on every instance.
+The Forge ID, pack namespaces, API, commands, controls, settings and network protocol remain compatible.
+See [upgrade and rollback instructions](docs/UPGRADE.md).
+
+### Added
+
+- **World-space Living Grimoire enchanting table (`tablePresentation = AUTO`).** Supported enchanting tables (Vanilla,
+  Easy Magic, Apotheosis) open into a hands-on three-quarter view while keeping the real `EnchantmentMenu` and screen
+  alive underneath — no duplicate station, no parallel table inventory, no forced tutorial.
+  - Subdued approach highlight on targeted tables (no proximity camera pull) and optional single-gesture placement for
+    a clear held item or fuel.
+  - Physical near-edge item cradle, three shoulder fuel sockets showing the real fuel item (`#forge:enchanting_fuels`),
+    compact setup hotbar strip, optional materials drawer (`E` / inventory key), and full keyboard-only navigation
+    (`1–9`, `Tab` / `Shift+Tab`, arrows, `Enter`, `M` reading magnifier, `V` presentation toggle).
+  - Articulated floating grimoire with three numbered left-page offers and a gold selection
+    bookmark, auto-fitted ink text, separate right-page relief seal requiring a deliberate second press, full cost and
+    failure-policy disclosure, and a scrollable resolution receipt with direct item retrieval and consecutive setup
+    without closing the table.
+  - Overhead camera arc with solid-obstruction clearance testing (open rig, compact rig, angle variations, clean screen
+    fallback) that settles completely **before** sending `StartRitualC2S`, then remains frozen throughout count-in and
+    timed play.
+  - The book separates eligibility from the quoted XP and fuel amounts. The receipt reports actual server debits.
+  - Foreground targets, notes, the brass timing line and keycaps share projected lane positions across play and practice.
+- **Strike feedback.** Per-lane marks and grade text sit over a restrained item highlight. A chord gives one cue.
+- **Typed once-only scoring feedback (`ClientRitual.ReactionEvent`).** Keyed by `(generation, sequence)` with
+  `CHORD_PRIME`, `CHORD_PARTIAL`, `HOLD_START`, `HOLD_BROKEN` (Graze vs Miss), `HOLD_COMPLETE`, `HIT`, `MISS` and
+  `STRAY` so chords never double-fire and frame stalls still present a crisp onset.
+- **Original table assets and audio.** Added procedural pixel-art generator `tools/generate_textures.py` (`table_overlay`,
+  `grimoire_pages`, `rune_atlas`), softened ceramic/muted-string `rune.miss`, `rune.stray`, `rune.hold_release`, and
+  seven tactile `table.*` placement/book/seal sounds via `tools/generate_sounds.py`.
+- **Sanitized multiplayer observer view (`TableDisplayService` + `ObservedTables`).** Nearby players see only the
+  sanitized displayed item (custom names and NBT stripped), articulated book with blank pages, calm ambient magic, and
+  coarse applied/unbound finish — never lanes, strikes, clues, sockets, grades or scores. Single stable public owner
+  per `(dimension, BlockPos)` with automatic promotion.
+- **World-table rehearsal.** `/ritualpractice [tier]` rehearses directly on a nearby enchanting table with the same
+  camera, lanes and item reactions at zero cost, falling back to the standalone practice screen when no table is nearby.
+- **Compatibility & comfort.** Added optional `TablePresentationCapability` SPI; exposed Easy Magic's reroll medallion
+  while suppressing duplicate floating items; exposed Apotheosis Eterna/Quanta/Arcana/Clues stats and exact XP-point
+  costs; added `tablePresentation`, `cameraMode`, `reactionIntensity`, `reducedFlash`, `showFirstPersonHand` and
+  `showDecorativeShell` client config options; updated all five locales (`en_us`, `es_es`, `pt_br`, `ru_ru`, `zh_cn`)
+  with full key and placeholder parity.
+
+### Changed
+
+- **Network protocol bumped to `3`** (`ModNetwork.VERSION = "3"`; `PatternGenerator.VERSION` unchanged at `1`) to carry
+  table context, private page summaries, server-validated placement/retrieval intents, request correlation and
+  sanitized observer sync. Clients and servers must match.
+- `RitualEffects.play` now emits coarse public applied/unbound effects only, keeping score-band flourishes private to
+  the operator.
+- Emergency mid-song fallback from world mode preserves the live session clock, pattern, holds and scoring engine on
+  linear `CLASSIC_LANES`.
+
+### Fixed
+
+- `EnchantGuard.shouldBlock` now enforces `RitualPlanEvent.deny` even when an enchantment's profile sets
+  `behavior.enabled: false`, matching `RitualSessionManager.start` across both seal presses and direct button packets.
+- Server container-click and non-offer button mutations are now locked and resynchronized while an authoritative ritual
+  session is active, preventing slot tampering mid-song.
+- Added a reentrant `RESOLVING` guard in `RitualSessionManager` so listener-triggered closes or duplicate packets
+  cannot settle a session twice.
+- Non-applied outcomes (such as incomplete Apotheosis infusions) no longer play victorious binding audio or visuals.
 
 ## 1.1.2 - 2026-10-18
 

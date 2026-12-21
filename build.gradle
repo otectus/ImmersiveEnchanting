@@ -25,7 +25,7 @@ sourceSets {
     }
     // Test-only agent mod (immersive_enchanting_smoketest): drives a dev client into a fresh flat world, opens a real
     // enchanting table, clicks offers, plays rituals with real key events, saves screenshots and smoketest-result.json,
-    // then quits. It also registers a deliberately unusual test enchantment. Used by runClient -PsmokeTest. Never shipped.
+    // then quits. It also registers an oversized test sword. Used by runClient -PsmokeTest. Never shipped.
     smokeTest {
         compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
         runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
@@ -125,3 +125,33 @@ tasks.named('jar', Jar).configure {
                         'MixinConfigs': "${mod_id}.mixins.json")
     finalizedBy 'reobfJar'
 }
+
+// The installed namespace is a compatibility contract. Keep Java and Forge metadata in lockstep.
+def identityDir = layout.buildDirectory.dir('generated/sources/identity')
+def generateIdentity = tasks.register('generateModIdentity') {
+    inputs.properties id: mod_id, owner: mod_group, name: mod_name, archive: mod_archive, version: mod_version
+    outputs.dir identityDir
+    doLast {
+        def source = identityDir.get().file("${mod_group.replace('.', '/')}/ModIdentity.java").asFile
+        source.parentFile.mkdirs()
+        source.text = """package ${mod_group};
+
+public final class ModIdentity {
+    public static final String ID = "${mod_id}";
+    public static final String NAME = "${mod_name}";
+    public static final String ARCHIVE = "${mod_archive}";
+    public static final String VERSION = "${mod_version}";
+    private ModIdentity() {}
+}
+"""
+    }
+}
+sourceSets.main.java.srcDir(generateIdentity)
+
+// Separate integration agent for production-mapped, isolated QA clients only.
+tasks.register('smokeAgentJar', Jar) {
+    archiveClassifier = 'smoke-agent'
+    destinationDirectory = layout.buildDirectory.dir('qa')
+    from sourceSets.smokeTest.output
+}
+reobf { smokeAgentJar {} }

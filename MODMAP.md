@@ -8,6 +8,7 @@ Machine-generated map of this mod. Read this first when picking the project up.
 
 | | |
 |---|---|
+| Loader | forge-1.20.1 |
 | Minecraft | 1.20.1 |
 | Forge | 47.4.23 |
 | Java | 17 |
@@ -21,43 +22,57 @@ Machine-generated map of this mod. Read this first when picking the project up.
 ## Source layout
 
 ```
-com.otectus.immersiveenchanting                      1 file
-com.otectus.immersiveenchanting.api                  11 files
+com.otectus.immersiveenchanting.api                  12 files
 com.otectus.immersiveenchanting.api.event            2 files
-com.otectus.immersiveenchanting.client               10 files
-com.otectus.immersiveenchanting.client.render        7 files
-com.otectus.immersiveenchanting.command              1 file
-com.otectus.immersiveenchanting.compat               1 file
-com.otectus.immersiveenchanting.compat.apotheosis    2 files
-com.otectus.immersiveenchanting.compat.easymagic     2 files
-com.otectus.immersiveenchanting.config               2 files
-com.otectus.immersiveenchanting.data                 6 files
-com.otectus.immersiveenchanting.enchanting           6 files
-com.otectus.immersiveenchanting.mixin                3 files
-com.otectus.immersiveenchanting.mixin.client         1 file
-com.otectus.immersiveenchanting.network              9 files
-com.otectus.immersiveenchanting.registry             1 file
-com.otectus.immersiveenchanting.ritual               22 files
-com.otectus.immersiveenchanting.session              6 files
+com.otectus.immersiveenchanting.ritual               1 file
+com.otectus.immersiveenchantment                     1 file
+com.otectus.immersiveenchantment.advancement         1 file
+com.otectus.immersiveenchantment.client              10 files
+com.otectus.immersiveenchantment.client.render       8 files
+com.otectus.immersiveenchantment.client.render.table 7 files
+com.otectus.immersiveenchantment.client.table        5 files
+com.otectus.immersiveenchantment.command             1 file
+com.otectus.immersiveenchantment.compat              1 file
+com.otectus.immersiveenchantment.compat.apotheosis   2 files
+com.otectus.immersiveenchantment.compat.easymagic    2 files
+com.otectus.immersiveenchantment.config              2 files
+com.otectus.immersiveenchantment.data                6 files
+com.otectus.immersiveenchantment.enchanting          6 files
+com.otectus.immersiveenchantment.mixin               3 files
+com.otectus.immersiveenchantment.mixin.client        5 files
+com.otectus.immersiveenchantment.network             15 files
+com.otectus.immersiveenchantment.registry            1 file
+com.otectus.immersiveenchantment.ritual              21 files
+com.otectus.immersiveenchantment.session             8 files
+com.otectus.immersiveenchantment.table               2 files
 ```
 
-## Registered content (11 entries)
+## Registered content (20 entries)
 
-### Sounds (11)
+### Sounds (20)
 
 | id | field | type | declared in |
 |---|---|---|---|
-| `ritual.begin` | `RITUAL_BEGIN` | `SoundEvent` | src/main/java/com/otectus/immersiveenchanting/registry/ModSounds.java |
-| `ritual.count_tick` | `COUNT_TICK` | `SoundEvent` | src/main/java/com/otectus/immersiveenchanting/registry/ModSounds.java |
-| `ritual.failure` | `RITUAL_FAILURE` | `SoundEvent` | src/main/java/com/otectus/immersiveenchanting/registry/ModSounds.java |
-| `ritual.frayed` | `RITUAL_FRAYED` | `SoundEvent` | src/main/java/com/otectus/immersiveenchanting/registry/ModSounds.java |
-| `ritual.perfect` | `RITUAL_PERFECT` | `SoundEvent` | src/main/java/com/otectus/immersiveenchanting/registry/ModSounds.java |
-| `ritual.success` | `RITUAL_SUCCESS` | `SoundEvent` | src/main/java/com/otectus/immersiveenchanting/registry/ModSounds.java |
-| `rune.good` | `RUNE_GOOD` | `SoundEvent` | src/main/java/com/otectus/immersiveenchanting/registry/ModSounds.java |
-| `rune.graze` | `RUNE_GRAZE` | `SoundEvent` | src/main/java/com/otectus/immersiveenchanting/registry/ModSounds.java |
-| `rune.hold_pulse` | `HOLD_PULSE` | `SoundEvent` | src/main/java/com/otectus/immersiveenchanting/registry/ModSounds.java |
-| `rune.miss` | `RUNE_MISS` | `SoundEvent` | src/main/java/com/otectus/immersiveenchanting/registry/ModSounds.java |
-| `rune.perfect` | `RUNE_PERFECT` | `SoundEvent` | src/main/java/com/otectus/immersiveenchanting/registry/ModSounds.java |
+| `ritual.begin` | `RITUAL_BEGIN` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `ritual.count_tick` | `COUNT_TICK` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `ritual.failure` | `RITUAL_FAILURE` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `ritual.frayed` | `RITUAL_FRAYED` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `ritual.perfect` | `RITUAL_PERFECT` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `ritual.success` | `RITUAL_SUCCESS` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `rune.good` | `RUNE_GOOD` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `rune.graze` | `RUNE_GRAZE` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `rune.hold_pulse` | `HOLD_PULSE` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `rune.hold_release` | `HOLD_RELEASE` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `rune.miss` | `RUNE_MISS` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `rune.perfect` | `RUNE_PERFECT` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `rune.stray` | `RUNE_STRAY` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `table.bookmark` | `TABLE_BOOKMARK` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `table.page` | `TABLE_PAGE` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `table.place_book` | `TABLE_PLACE_BOOK` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `table.place_item` | `TABLE_PLACE_ITEM` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `table.seal` | `TABLE_SEAL` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `table.seat_fuel` | `TABLE_SEAT_FUEL` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
+| `table.take` | `TABLE_TAKE` | `SoundEvent` | src/main/java/com/otectus/immersiveenchantment/registry/ModSounds.java |
 
 ## Data generation
 
@@ -77,7 +92,7 @@ _No datagen providers detected — assets and data JSON are hand-written._
 | block tags | 0 |
 | item tags | 0 |
 | biome modifiers | 0 |
-| lang files | en_us.json |
+| lang files | en_us.json, es_es.json, pt_br.json, ru_ru.json, zh_cn.json |
 
 Also: `sounds.json` present.
 
@@ -85,22 +100,48 @@ Run `check_mod.py` for a full consistency check (missing models, lang keys, text
 
 <!-- MODMAP:AUTO:END — everything below is hand-maintained and preserved -->
 
+
+
+
 ## Current focus
 
-_What you are working on right now. One or two lines._
+Immersive Enchantment retains the Forge ID and pack paths listed in [UPGRADE.md](docs/UPGRADE.md).
+The world pass draws the physical table, book and item. The local HUD projects the book through
+`GrimoirePages` and `BookPageLayout`. `CostRow` consumes the quote or receipt. Both the screen
+and projected lane views draw their strike geometry through `RitualRenderer.playfield`.
 
 ## Roadmap
 
-- [ ] …
+- [x] Shared coordinate frame (`TableFrame` / `TableGeometry`), protocol v3 (`ModNetwork.VERSION = "3"`), server table
+      context & validated transfers (`TableContextService`), sanitized public observer sync (`TableDisplayService`).
+- [x] World-space camera, picking, articulated grimoire, tracks, `ItemReactionRenderer` + `item_reaction` core shader,
+      original textures (`tools/generate_textures.py`) and sounds (`tools/generate_sounds.py`).
+- [x] Easy Magic & Apotheosis full Living Grimoire parity, local world-table `/ritualpractice`, 5-locale parity,
+      JUnit + GameTest + 3-environment client smoke + dedicated server verification.
 
 ## Decisions
 
 - 1.1.1: `RitualPlanEvent.deny` is the one gate on rituals. `OfferPlanner.Plan.denial` carries it; `RitualSessionManager.start`
   rejects a denied offer with `AbortReason.DENIED_BY_MOD` (appended last; `RitualAbortedS2C.detail` carries the reason)
   before the profile bypass, and `SessionEvents` sends the denial with the preview (`OfferDifficultyS2C.denials`), which the
-  screen shows as a dimmed gauge and a red tooltip line. Protocol `ModNetwork.VERSION` is `2`. `advancement/ModAdvancements`
+  screen shows as a dimmed gauge and a red tooltip line. Protocol `ModNetwork.VERSION` was `2`. `advancement/ModAdvancements`
   awards `first_binding` and `perfect_binding` from `finish`; core functionality never depends on them.
+- Living Grimoire (unreleased on `1.1.2` baseline): Protocol `ModNetwork.VERSION` bumped to `"3"`, while
+  `PatternGenerator.VERSION` remains `1`. Real `EnchantmentMenu` and `EnchantmentScreen` remain open underneath while
+  `TableFocus` owns presentation; `ScreenEvent.Render.Pre` suppresses vanilla container draw and `TableHudOverlay`
+  replaces legacy `Render.Post` draw so nothing double-paints. Projection matrices are captured at
+  `RenderLevelStageEvent.Stage.AFTER_SOLID_BLOCKS` (never `AFTER_LEVEL` on Forge 47). Client-only presentation mixins
+  (`CameraMixin`, `GameRendererMixin`, `BlockEntityRenderDispatcherMixin`, `EnchantmentTableParticlesMixin`) use
+  `require = 0` so third-party camera or renderer conflicts fall back cleanly to classic linear-lane screen mode without
+  breaking active sessions. `EnchantGuard.shouldBlock` now consults `OfferPlanner` denials even when an enchantment's
+  profile disables rituals, and `ServerGamePacketListenerMixin` locks container mutations while a ritual is active.
 
 ## Known issues
 
-_Bugs you know about but have not fixed, with the symptom and any lead._
+- Two-client live network join (two physical Minecraft clients connected to a dedicated server simultaneously) was not
+  run in this automated harness; multiplayer observer sanitization, single-public-owner promotion, and server-side
+  context/transfer/lock invariants were verified via automated GameTests and dedicated-server boot instead.
+- External shader packs (Iris/Oculus) and third-party camera mods (e.g., Shoulder Surfing / Better Third Person) were
+  not installed in the test environment; `TableRenderTypes` detects active shaders / missing `item_reaction` core shader
+  and falls back safely to standard translucent tinting, and `TableCamera.verifyRenderedCamera` triggers automatic
+  mid-song fallback if an external mod overrides camera placement.

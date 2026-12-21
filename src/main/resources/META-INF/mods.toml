@@ -9,7 +9,7 @@ displayName="${mod_name}"
 authors="${mod_authors}"
 logoFile="immersive_enchanting_logo.png"
 description='''
-Enchanting is performed, not selected. Choosing an offer at the enchanting table begins a short rune-weaving ritual: runes travel from the sigil to four binding anchors, and you bind them with taps, holds and chords. The table still decides what magic was rolled; your ritual decides how cleanly it binds. Works with any enchantment the table can roll, including modded ones, and is tunable with datapacks.
+Read the grimoire, check the cost and seal an offer. Match runes to three or four targets with taps, holds and chords. The table rolls the enchantments and your ritual determines how well they bind. Supports modded enchantments and datapacks.
 '''
 
 [[dependencies.${mod_id}]]

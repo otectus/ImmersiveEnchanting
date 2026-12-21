@@ -14,7 +14,7 @@ import java.util.Optional;
 /**
  * Connects the ritual to one enchanting system. The adapter decides <i>what magic was rolled</i> (by asking the
  * system itself, never by reimplementing its rules) and <i>how the result is charged and applied</i>; Immersive
- * Enchanting decides how well the player bound it.
+ * Enchantment decides how well the player bound it.
  *
  * <p>Adapters are registered on both logical sides (see {@link ImmersiveEnchantingApi#registerAdapter}).
  * {@link #supportsMenu} runs on the client too, to decide whether an enchant click should start a ritual; every
@@ -103,5 +103,21 @@ public interface EnchantingContextAdapter {
      */
     default long offerStateKey(ServerPlayer player, AbstractContainerMenu menu) {
         return 0L;
+    }
+
+    /**
+     * Optional world-space presentation metadata for physical enchanting tables. Unknown adapters return empty by
+     * default and remain on the screen-based ritual flow. Server thread only.
+     */
+    default Optional<TablePresentationCapability> tablePresentation(ServerPlayer player, AbstractContainerMenu menu) {
+        return Optional.empty();
+    }
+
+    /**
+     * Cheap client-side hint that this adapter's menu may attach to the world-space table presentation once the
+     * server confirms the open context. Returning false keeps the screen untouched immediately.
+     */
+    default boolean supportsPhysicalTableClient(AbstractContainerMenu menu) {
+        return false;
     }
 }

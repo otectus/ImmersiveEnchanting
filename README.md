@@ -1,40 +1,60 @@
-# Immersive Enchanting
+# Immersive Enchantment
 
-*Forge 1.20.1.* Enchanting is performed, not selected.
+**Minecraft 1.20.1 · Forge · Java 17**
 
-The enchanting table works as always: put in an item or book and lapis, and three offers appear. Clicking an offer no
-longer enchants on the spot. It begins a short **rune-weaving ritual** instead. Runes rise out of the table's sigil
-and travel to four binding anchors, and you bind each one as it arrives by tapping, holding or pressing two keys
-together. The table still decides *what magic was rolled*. Your ritual decides *how cleanly it binds*.
+Upgrading an existing installation? Follow the [pack and world upgrade guide](docs/UPGRADE.md).
+
+The enchanting table becomes a **living grimoire** in world space while keeping Minecraft's real table block, menu,
+inventory and enchanting economy underneath. Lay an item onto the table's near cradle, seat lapis (or any
+`#forge:enchanting_fuels`) into the three shoulder sockets, choose one of the three embossed bookmarks on the open
+grimoire, and press its relief seal. The camera arcs overhead and locks still before the first beat; three or four
+threads of light unspool from the book to the item, and hollow targets stay visible across the item and its enchanted glint.
+
+The table still decides *what magic was rolled*. Your ritual decides *how cleanly it binds*.
 
 - Play well and you get exactly the enchantments the table rolled, never more.
 - Play imperfectly and the same roll binds weaker: levels drop, and secondary enchantments slip away.
 - Fail and nothing binds.
 - A ritual never swaps in an enchantment that was not rolled.
+- Nearby players see only the sanitized item, the articulated book, calm ambient magic and the coarse applied/unbound
+  binding — lanes, strikes, clues, sockets, grades and scores stay private.
 
 Any enchantment the table can roll works automatically, including enchantments from other mods, with no
 integration required.
 
 ## Playing
 
-1. Open an enchanting table and click an offer as usual.
-2. A three-beat count-in pulses on the sigil. **Esc during the count-in cancels for free.**
-3. Runes travel to their anchors. Press the anchor's key as a rune reaches it:
-   - **Tap rune**: press once.
-   - **Hold rune**: press as the head arrives, keep holding while its trail flows in, and release at its end.
-   - **Chord**: two linked runes arrive together; press both keys.
-4. Timing is judged **Perfect**, **Good**, **Graze** or **Miss**. The outer resonance ring fills as you bind cleanly
-   and fractures as you miss.
-5. The result panel shows what bound (✔), what weakened (▼ with its new level), what was lost (✖), and what was spent.
+1. **Walk up and place materials.** Targeting a supported enchanting table gives a subdued edge highlight without
+   pulling your camera. Right-clicking opens the three-quarter working view (a clear held item or fuel may place
+   directly in that gesture). Select items with the hotbar strip, number keys `1–9`, mouse wheel, or the optional
+   materials drawer (`E` / inventory key), then act on the cradle or fuel sockets. Right-click seats or takes one fuel
+   unit; Shift-click quick-transfers a stack.
+2. **Read the book.** Choose a numbered row on the left. The pips show ritual difficulty. The right page separates
+   the level requirement from the charge. For example, a level 30 offer with an orb x3 and lapis x3 requires level
+   30 and spends three experience levels and three lapis. Hover for units. Apotheosis can charge experience points.
+   Read the failure terms below the book. Use **Read** for a larger view, then select **Seal** to start.
+3. **Watch the brass line.** Esc cancels freely during count-in. Press the key below the matching shape as the
+   smaller filled rune enters its hollow target. Hold until the ribbon ends for long notes and press both keys for
+   linked notes. Three lanes use A, W, D. Four use A, S, W, D. The labels follow your bindings.
+4. **Check the feedback.** A pressed key sinks slightly. Perfect adds four ticks, Good lights the rim, Graze
+   adds a broken arc and Miss adds a cross. Practice uses the same timing without spending materials or binding an item.
+5. **Inspect the result.** Wait for the server receipt. Read each enchantment and the actual amount spent on the
+   left and the score breakdown on the right. Scroll for longer lists. **Take Item** or Enter collects the item
+   after the 600 ms guard. **Back to offers** leaves it in the cradle. If inventory is full, make room and retry.
 
-The default binding keys are **W A S D**, one per direction: **A** left, **S** down, **W** up and **D** right (Bind
-Rune: Left, Down, Up, Right). Change them under *Options > Controls > Immersive Enchanting*; the ritual always labels
-anchors with your actual keys. In the circle layout four anchors sit west, south, north and east (A, S, W, D); three
-anchors arch west, north and east and use A, W and D. Classic lanes read left to right in the same order.
+**Keyboard-only controls:** `1–9` choose hotbar sources, inventory key toggles the materials drawer, `Tab` / `Shift+Tab`
+cycle table landmarks (cradle, sockets, bookmarks, seal, extra actions), `Up`/`Down` move among bookmarks, `Enter` acts
+(`Ctrl+Enter` for one fuel unit, `Shift+Enter` for stack), `M` toggles the reading magnifier, `V` switches between
+Living Grimoire and classic Screen view before play, and `Esc` backs out one layer at a time.
 
-Pressing Esc after the first rune has arrived asks for confirmation (a held Esc does not confirm). Abandoning counts as
-a failed binding, as does closing the table, disconnecting, or letting the ritual time out. When the table closes
-mid-ritual, its outcome - the binding, what happened to each enchantment and what was consumed - is written to chat.
+The default binding keys are **A S W D** left-to-right (Bind Rune: Left, Down, Up, Right; 3-lane rituals use **A W D**).
+Change them under *Options > Controls > Immersive Enchantment* (including mouse buttons); keycaps always show your
+actual bindings.
+
+Pressing Esc after the first rune has arrived asks for a fresh second press within 3 seconds (a held Esc does not
+confirm). Abandoning counts as a failed binding, as does closing the table, disconnecting, or letting the ritual time
+out. When the table closes mid-ritual, its outcome — the binding, what happened to each enchantment and what was
+consumed — is written to chat.
 
 ### Complexity
 
@@ -78,27 +98,36 @@ always free.
 
 ### Practice
 
-`/ritualpractice [tier]` opens a practice ritual (tier 0-5, default 2) using the real patterns and scoring. It is
-played entirely on your client: nothing is enchanted or spent.
+`/ritualpractice [tier]` launches a client-only practice ritual (tier 0-5, default 2) using the real patterns and
+scoring. Standing near an enchanting table starts a labeled **Table Rehearsal** right on the physical table with the
+same camera, tracks and item reactions (using your held item or a practice sword); away from a table or in Screen mode
+it opens the standalone practice screen. Nothing is enchanted, spent, or shown to other players.
 
-## Accessibility
+## Accessibility & Presentation
 
-Nothing depends on sound or color. Every lane has its own rune shape (triangle, diamond, circle, star) as well as a
-color. The count-in is visual, judgements can be shown as text, and there is no camera movement. The client config
-(`immersive_enchanting-client.toml`) offers:
+Nothing depends on sound, color, or camera motion. Every lane has its own rune shape (triangle, diamond, circle, star)
+as well as a color; the item's silhouette glow works with particles minimal and shaders off; and the camera is always
+completely frozen during count-in and timed play. The client config (`immersive_enchanting-client.toml`) preserves all
+existing keys and adds presentation and comfort controls:
 
 | Option | Default | Effect |
 |---|---|---|
-| `ritualLayout` | `RADIAL` | `CLASSIC_LANES`: four vertical lanes falling to a binding line (same patterns and scoring) |
+| `tablePresentation` | `AUTO` | `AUTO` (Living Grimoire on supported tables), `CINEMATIC` (prefer world table with obstruction notice), or `SCREEN` (classic screen mode) |
+| `cameraMode` | `SMOOTH` | `SMOOTH` (eased glides), `INSTANT` (still snap poses), or `NO_CAMERA` (eye-level or screen fallback) |
+| `reactionIntensity` | 1.0 | scales item-surface hit/miss glow intensity (0.3-1.5) |
+| `reducedFlash` | false | softens peak glow changes while preserving relative grade brightness and shapes |
+| `showFirstPersonHand` | true | brief translucent skin-matched placement sleeve during setup gestures (cleared before count-in) |
+| `showDecorativeShell` | true | table rim overlay, cradle recess and socket metalwork (disable for custom table remodel packs) |
+| `ritualLayout` | `RADIAL` | `RADIAL` or `CLASSIC_LANES` for classic screen / screen practice mode (does not disable `AUTO` world mode; mid-song fallback always uses linear lanes) |
 | `approachTimeMultiplier` | 1.0 | how long runes are visible before their binding time (0.5-2.0); timing unchanged |
-| `backgroundDim` | 0.55 | dimming of the enchanting screen behind the ritual |
-| `showNumericScore` / `showTimingLabels` | true | score, combo and accuracy text; judgement words beside anchors |
-| `showOfferComplexity` | true | the complexity gauge beside offers |
-| `reducedMotion` | false | still glyphs, no pulses, no shards |
-| `screenShake` | false | a very small jolt on a miss |
-| `highContrastRunes` | false | white runes with dark outlines |
+| `backgroundDim` | 0.55 | dimming of the enchanting screen behind the ritual (screen mode) |
+| `showNumericScore` / `showTimingLabels` | true | score, combo and accuracy text; judgement words outside the item/contact area |
+| `showOfferComplexity` | true | the 6-step complexity mark beside offers |
+| `reducedMotion` | false | instant static poses, no floating bob, motes, sleeve motion or shards |
+| `screenShake` | false | small screen-mode jolt on a miss (never moves the world camera) |
+| `highContrastRunes` | false | white runes with crisp dark outlines |
 | `colorblindSafeMode` | true | Okabe-Ito palette (off: violet, cyan, gold, rose) |
-| `ritualSoundVolume` | 1.0 | ritual sounds |
+| `ritualSoundVolume` | 1.0 | ritual and table gesture sounds |
 | `metronomeCue` | false | a tick on every beat, not only during the count-in |
 | `timingAssist` | 1.0 | widen your timing windows up to 1.5×; the server caps it (`maxClientTimingAssist`) |
 
@@ -244,19 +273,24 @@ Client: `/ritualpractice [tier]`.
   Unknown enchantments get a generic profile from their rarity, level range and cost curve.
 - **Enchanting-screen mods** keep working. The vanilla screen is never replaced; screens that subclass or replace it
   over a supported menu are handled when they send their enchant click, so their layout is never guessed.
-- **Easy Magic 8.x** (tested with 8.0.1): dedicated adapter. Persistent table inventory, rerolls untouched, vanilla
-  costs.
-- **Apotheosis 7.x** (tested with 7.4.8, Placebo 8.6.3, Apothic Attributes 1.3.7): dedicated adapter. Offers come from
-  Apotheosis's own selection (Eterna, Quanta, Arcana, clues, blacklists and treasure); costs are charged in Apotheosis's
-  experience points; its advancement trigger receives the table stats. Level caps and treasure status come from
-  Apotheosis's configuration, so a Sharpness IX roll counts as harder than Sharpness V. Infusion recipes need a full
-  (Stable or Perfect) binding; a partial binding is charged as a failure and leaves the item unchanged. Eleven of
-  Apotheosis's own enchantments have bundled ritual themes, and Life-Mending and Knowledge of the Ages are Expert or
-  harder and as hard to lose as the primary binding.
-- **Other enchanting blocks** with their own menus are left untouched unless an adapter claims them.
+- **Easy Magic 8.x** (tested with 8.0.1): dedicated adapter with full Living Grimoire support. Persistent table
+  inventory is honored, Easy Magic's floating item renderer is cleanly suppressed while owned to prevent duplicate
+  items, and the reroll action (button 4) is exposed on the table's left shoulder medallion with its catalyst count
+  without ever triggering a ritual.
+- **Apotheosis 7.x** (tested with 7.4.8, Placebo 8.6.3, Apothic Attributes 1.3.7): dedicated adapter with full Living
+  Grimoire support. Offers come from Apotheosis's own selection; Eterna, Quanta, Arcana and Clues display in the table
+  status strip; exact XP-point costs display on the grimoire page; its advancement trigger receives the table stats.
+  Level caps and treasure status come from Apotheosis's configuration. Infusion recipes need a full (Stable or Perfect)
+  binding; a partial binding is charged as a failure and leaves the item unchanged without playing a victorious finish.
+  Eleven of Apotheosis's own enchantments have bundled ritual themes, and Life-Mending and Knowledge of the Ages are
+  Expert or harder and as hard to lose as the primary binding.
+- **Other enchanting blocks and custom adapters** retain safe menu-specific screen interception unless they opt into
+  world presentation through `EnchantingContextAdapter#tablePresentation` and `supportsPhysicalTableClient`.
 - Clients need the mod: the network channel is required on both sides.
 
 ## Java API
+
+The supported integration package remains `com.otectus.immersiveenchanting.api`.
 
 Register adapters (and vanilla-compatible menu classes) during mod construction or `FMLCommonSetupEvent`, on both
 sides:
@@ -289,21 +323,31 @@ Server-thread events on the Forge bus:
 Advancements (since 1.1.1, awarded from code, never required for anything): `immersive_enchanting:first_binding` for
 the first ritual that binds something and `immersive_enchanting:perfect_binding` for a Perfect band.
 
-The network protocol is `2` since 1.1.1 (the preview and abort packets carry the reasons); clients and servers must
-match.
+The network protocol is `3` (adding world-table context, private page updates, validated transfers, request
+correlation and sanitized public observer sync); `PatternGenerator.VERSION` remains `1`. Clients and servers must match.
 
 ## Building and testing
 
+Use JDK 17 and the Gradle wrapper. The single Forge target reads its identity from `gradle.properties`.
+A clean build writes `build/libs/immersive-enchantment-1.1.2.jar`. Use the matching version if you change
+`mod_version`. For isolated production checks, `reobfSmokeAgentJar` writes a separate QA mod to `build/qa/`.
+Keep it out of distributions and regular saves. In a disposable test instance install the production JAR
+and QA mod and set `-Dimmersive_enchanting.smoketest.output=<absolute-instance-path>/smoketest`.
+After the smoke run, `python3 tools/check_strike_masks.py <instance-path>` checks the PNG captures with Pillow.
+The agent creates a test world, performs the tour, writes JSON and exits.
+Use `python3 tools/check_release.py [previous-jar]` with Python 3.11+ to inspect the archive and optionally
+compare public signatures. See [release verification](docs/VERIFICATION.md) for the test conditions and limitations.
+
 ```
-./gradlew build                  # jar in build/libs, plus the JUnit suite (pure ritual logic)
-./gradlew runGameTestServer      # server GameTests: real tables, sessions, costs, invalidation, datapacks
-./gradlew runClient -PsmokeTest  # client agent: plays real rituals, writes run/smoketest/smoketest-result.json
+./gradlew build                  # jar in build/libs, plus the JUnit suite (pure ritual logic & table geometry)
+./gradlew runGameTestServer      # server GameTests: real tables, sessions, transfers, privacy, costs, datapacks
+./gradlew runClient -PsmokeTest  # client agent: Living Grimoire + screen regression, writes smoketest-result.json
 ./gradlew runClient -PsmokeTest -PcompatMods=apotheosis -PsmokeExpect=apotheosis   # or easymagic
-./gradlew runGameTestServer -PcompatMods=apotheosis   # adds real Apotheosis tables: level caps, infusion
+./gradlew runGameTestServer -PcompatMods=apotheosis   # or easymagic
 ```
 
-Sounds are synthesized by `tools/generate_sounds.py` (numpy and sox) and the logo is drawn by `tools/generate_logo.py`
-(Pillow). Neither uses third-party assets.
+Sounds are synthesized by `tools/generate_sounds.py` (numpy and sox), pixel-art table textures by
+`tools/generate_textures.py` (Pillow), and the logo by `tools/generate_logo.py` (Pillow). No third-party assets are used.
 
 ## License
 

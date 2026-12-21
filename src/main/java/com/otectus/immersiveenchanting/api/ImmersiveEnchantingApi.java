@@ -1,7 +1,7 @@
 package com.otectus.immersiveenchanting.api;
 
-import com.otectus.immersiveenchanting.enchanting.AdapterRegistry;
-import com.otectus.immersiveenchanting.session.RitualSessionManager;
+import com.otectus.immersiveenchantment.enchanting.AdapterRegistry;
+import com.otectus.immersiveenchantment.session.RitualSessionManager;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.List;

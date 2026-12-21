@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synthesizes Immersive Enchanting's ritual sounds.
+"""Synthesizes Immersive Enchantment's ritual and Living Grimoire table sounds.
 
 Every sound is generated from a fixed recipe and seed, so the output is reproducible and the mod ships no
 third-party audio. Writes Ogg Vorbis files to src/main/resources/assets/immersive_enchanting/sounds/ (via sox).
@@ -102,19 +102,62 @@ def normalize(x, peak=0.8):
 
 def recipes():
     r = {}
-    # Rune judgements: short, bright, clearly ranked by brightness.
-    r["rune/perfect"] = normalize(room(mix(bell(1568.0, 0.55, decay=0.22), 0.5 * bell(2349.3, 0.55, decay=0.16)), 0.22, tail=0.25), 0.7)
-    r["rune/good"] = normalize(room(bell(1174.7, 0.45, decay=0.18, partials=((1.0, 1.0), (2.76, 0.3), (5.4, 0.1))), 0.18, tail=0.2), 0.6)
-    t = t_axis(0.22)
-    graze = (np.sin(2 * np.pi * 587.3 * t) * 0.7 + 0.25 * lowpass(noise(0.22, 3), 0.25)) * env(t, 0.002, 0.07)
-    r["rune/graze"] = normalize(graze * (1 + 0.5 * np.sin(2 * np.pi * 38 * t)), 0.45)
-    t = t_axis(0.26)
-    crack = 0.7 * lowpass(noise(0.26, 7), 0.22) * env(t, 0.001, 0.018) + np.sin(2 * np.pi * (150 - 180 * t) * t) * env(t, 0.002, 0.05)
-    crack += 0.25 * bell(740.0, 0.26, decay=0.05, partials=((1.0, 1.0), (1.47, 0.6)))[: len(t)]
-    r["rune/miss"] = normalize(fade_tail(crack), 0.5)
-    t = t_axis(0.5)
+    # Rune judgements: short, bright, clearly ranked by brightness and harmonic clarity.
+    r["rune/perfect"] = normalize(room(mix(bell(1568.0, 0.45, decay=0.17), 0.5 * bell(2349.3, 0.45, decay=0.13)), 0.20, tail=0.22), 0.70)
+    r["rune/good"] = normalize(room(bell(1174.7, 0.36, decay=0.14, partials=((1.0, 1.0), (2.76, 0.3), (5.4, 0.1))), 0.16, tail=0.18), 0.58)
+    t = t_axis(0.18)
+    graze = (np.sin(2 * np.pi * 587.3 * t) * 0.72 + 0.18 * lowpass(noise(0.18, 3), 0.22)) * env(t, 0.002, 0.058)
+    r["rune/graze"] = normalize(graze * (1 + 0.35 * np.sin(2 * np.pi * 34 * t)), 0.42)
+
+    # Miss cue: soft descending ceramic/muted-string thud (~8 dB below Good, 145 ms, no harsh buzzer).
+    t = t_axis(0.16)
+    glide = np.sin(2 * np.pi * (240.0 * t - 480.0 * t * t)) * env(t, 0.004, 0.055)
+    body = 0.45 * np.sin(2 * np.pi * 360.0 * t) * env(t, 0.003, 0.032)
+    damp = 0.22 * lowpass(noise(0.16, 7), 0.14) * env(t, 0.002, 0.025)
+    r["rune/miss"] = normalize(fade_tail(glide + body + damp, ms=35), 0.24)
+
+    # Stray empty-contact press: tiny dry wood/stone tick, never a note-failure cue.
+    t = t_axis(0.065)
+    stray = (0.65 * lowpass(noise(0.065, 19), 0.32) + 0.4 * np.sin(2 * np.pi * 420.0 * t)) * env(t, 0.001, 0.014)
+    r["rune/stray"] = normalize(fade_tail(stray, ms=18), 0.28)
+
+    # Hold sustain pulse and crisp release seal.
+    t = t_axis(0.45)
     hum = (np.sin(2 * np.pi * 329.6 * t) + 0.5 * np.sin(2 * np.pi * 494.0 * t) + 0.2 * np.sin(2 * np.pi * 659.3 * t))
-    r["rune/hold_pulse"] = normalize(hum * env(t, 0.03, 0.2) * (0.8 + 0.2 * np.sin(2 * np.pi * 9 * t)), 0.4)
+    r["rune/hold_pulse"] = normalize(hum * env(t, 0.025, 0.18) * (0.85 + 0.15 * np.sin(2 * np.pi * 8 * t)), 0.38)
+    r["rune/hold_release"] = normalize(room(mix(bell(1318.5, 0.32, decay=0.12), 0.45 * bell(1975.5, 0.30, decay=0.10)), 0.16, tail=0.15), 0.56)
+
+    # Table physical gestures: weighted material placement, parchment pages, bookmarks and wax seal.
+    t = t_axis(0.16)
+    stone_tap = (0.6 * np.sin(2 * np.pi * (210.0 * t - 200.0 * t * t)) + 0.45 * lowpass(noise(0.16, 23), 0.20)) * env(t, 0.002, 0.036)
+    metal_ring = 0.25 * bell(880.0, 0.16, decay=0.045, partials=((1.0, 1.0), (2.4, 0.3)))[: len(t)]
+    r["table/place_item"] = normalize(fade_tail(stone_tap + metal_ring, ms=25), 0.52)
+
+    t = t_axis(0.18)
+    book_thud = (0.75 * np.sin(2 * np.pi * 135.0 * t) + 0.40 * lowpass(noise(0.18, 29), 0.15)) * env(t, 0.004, 0.045)
+    r["table/place_book"] = normalize(fade_tail(book_thud, ms=30), 0.48)
+
+    t = t_axis(0.15)
+    crystal = mix(bell(1046.5, 0.15, decay=0.055, partials=((1.0, 1.0), (2.9, 0.35)))[: len(t)],
+                  0.4 * lowpass(noise(0.15, 31), 0.28) * env(t, 0.001, 0.018))
+    r["table/seat_fuel"] = normalize(fade_tail(crystal, ms=25), 0.50)
+
+    t = t_axis(0.13)
+    take = (0.5 * lowpass(noise(0.13, 37), 0.24) + 0.55 * np.sin(2 * np.pi * (280.0 * t + 420.0 * t * t))) * env(t, 0.004, 0.038)
+    r["table/take"] = normalize(fade_tail(take, ms=25), 0.44)
+
+    t = t_axis(0.19)
+    page = lowpass(noise(0.19, 41), 0.30) * env(t, 0.025, 0.065) * (0.6 + 0.4 * np.sin(2 * np.pi * 12 * t))
+    r["table/page"] = normalize(fade_tail(page, ms=35), 0.36)
+
+    t = t_axis(0.12)
+    bookmark = (0.65 * np.sin(2 * np.pi * 660.0 * t) + 0.30 * np.sin(2 * np.pi * 990.0 * t)) * env(t, 0.002, 0.032)
+    r["table/bookmark"] = normalize(fade_tail(bookmark, ms=25), 0.42)
+
+    t = t_axis(0.28)
+    seal_press = (0.7 * np.sin(2 * np.pi * (170.0 * t - 90.0 * t * t)) * env(t, 0.005, 0.06)
+                  + 0.45 * bell(523.3, 0.28, decay=0.11, partials=((1.0, 1.0), (2.0, 0.45)))[: len(t)])
+    r["table/seal"] = normalize(room(seal_press, 0.22, tail=0.20), 0.56)
 
     # Ritual frame.
     t = t_axis(0.09)

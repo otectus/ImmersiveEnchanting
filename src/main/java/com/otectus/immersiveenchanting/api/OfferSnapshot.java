@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * The exact enchantment plan an enchanting system would apply for one offer, captured when a ritual starts. The plan
- * is authoritative: Immersive Enchanting never re-validates it against vanilla rules, and a degraded result is
+ * is authoritative: Immersive Enchantment never re-validates it against vanilla rules, and a degraded result is
  * always a subset of it at equal or lower levels. It stays on the server until the ritual resolves.
  *
  * @param primaryClueId  the enchantment the table showed as this offer's clue, if any; the ritual's primary binding

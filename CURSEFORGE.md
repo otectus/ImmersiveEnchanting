@@ -1,25 +1,32 @@
-# Immersive Enchanting
+# Immersive Enchantment
 
-**Make the magic happen yourself.** Immersive Enchanting turns each enchanting table choice into a short rune-binding ritual. You still place an item or book in the table, add lapis, and choose one of the familiar three offers. Instead of enchanting instantly, that choice starts a sequence of runes that you bind with well-timed key presses. There is no new table to craft.
+**Immersive Enchantment is the successor name for Immersive Enchanting.** Back up your world and settings. Replace the old JAR on the server and all clients.
 
-The table decides which enchantments you would receive. Your performance decides how much of that magic takes hold. A clean ritual preserves the full result; a rough one may weaken it or fail entirely. You cannot use the ritual to pick a different enchantment or get a higher level than the table rolled.
+ Immersive Enchantment turns the enchanting table into a **living grimoire** right in
+the world — using the same vanilla enchanting table block and inventory with no new station to craft. Lay your item on
+the near cradle, seat lapis into the shoulder sockets, choose one of the three embossed bookmarks on the open book, and
+press its seal. The camera arcs overhead and locks still as threads of light unspool from the pages to the steel, and
+every tap, hold, chord and miss flashes directly across the item itself.
+
+The table decides which enchantments you would receive. Your performance decides how much of that magic takes hold. A
+clean ritual preserves the full result; a rough one may weaken it or fail entirely. You cannot use the ritual to pick a
+different enchantment or get a higher level than the table rolled.
 
 ## How to play
 
-1. **Use an enchanting table as usual.** Place an enchantable item or book and lapis in the table, then click an offer.
-2. **Watch the count-in.** The ritual begins after three visual beats, giving you a moment to get ready.
-3. **Bind the runes.** Runes move toward three or four marked positions. Press the matching key when a rune reaches its position.
-4. **See what happened.** The result screen shows your score, which enchantments were kept or weakened, which were lost, and what you spent.
+1. **Place your materials by hand.** Right-click an enchanting table to open the three-quarter working view (or place a
+   held item/lapis directly). Pick items from the compact hotbar strip, number keys `1–9`, mouse wheel, or the optional
+   materials drawer (`E`), and set them onto the cradle and fuel sockets.
+2. **Choose an offer.** Read the required level separately from the orb and fuel counts. The book shows the cost of failure before you press **Seal**.
+3. **Watch the strike line.** Esc cancels freely during count-in. Tap when a filled rune meets its outline, hold through a ribbon or press both linked keys for a chord.
+4. **Read the receipt.** Check the enchantments and exact cost, then choose **Take Item**. Practice is free and leaves real offers alone.
 
-Runes ask for three kinds of input:
+The default keys are **A**, **S**, **W**, and **D** left-to-right (lower tiers use 3 lanes: **A**, **W**, **D**). You
+can rebind any lane to keyboard keys or mouse buttons under **Options > Controls > Immersive Enchantment**, and every
+setup step also has a full keyboard-only path (`Tab`, arrows, `Enter`, `1–9`, `E`, `M`, `V`).
 
-- **Tap:** Press the matching key as the rune arrives.
-- **Hold:** Press as the rune arrives, keep the key down while its trail passes, and release at the end.
-- **Chord:** Press the two marked keys together when their runes arrive.
-
-The default keys are **A** for left, **W** for up, **D** for right, and **S** for down when a fourth position appears. Lower difficulty rituals use three positions and leave out S. You can change the keys under **Options > Controls > Immersive Enchanting**. The ritual labels each position with your current key, so you do not have to memorize the defaults.
-
-Your timing receives a **Perfect**, **Good**, **Graze**, or **Miss** judgement. Accurate hits, a good streak, and steady play all help your final score. One missed rune does not automatically ruin the whole enchantment.
+Other players nearby see only the displayed item, the articulated book, calm ambient magic, and the final binding —
+your lanes, strikes, clues, grades, and score stay private.
 
 ## What your performance changes
 
@@ -32,48 +39,53 @@ Every enchantment starts with the table's actual roll. The ritual can keep that 
 - **Failed Binding, score 35 to 49:** Nothing is enchanted.
 - **Shattered Binding, score below 35:** Nothing is enchanted.
 
-On a Frayed or Weak binding, the enchantment hinted at by the offer is protected until the other enchantments have been weakened or removed. It still survives at no less than its lowest available level. The result screen spells out exactly what happened to each enchantment, including any that were hidden in the offer.
+On a Frayed or Weak binding, the enchantment hinted at by the offer is protected until the other enchantments have been weakened or removed. It still survives at no less than its lowest available level. The receipt spells out exactly what happened to each enchantment, including any that were hidden in the offer.
 
 These score ranges are the defaults. A server can adjust them.
 
 ## Stronger magic, harder rituals
 
-Ritual difficulty grows with the enchantments the table actually rolled. Higher enchantment levels, rarer magic, and offers containing several enchantments can lead to longer, faster patterns with tighter timing. More advanced rituals introduce holds and then chords.
+Ritual difficulty grows with the enchantments the table actually rolled. Higher enchantment levels, rarer magic, and offers containing several enchantments can lead to longer, faster patterns with tighter timing. More advanced rituals introduce holds (from Adept) and linked chords (from Expert).
 
-There are six difficulty tiers: **Initiate, Apprentice, Adept, Expert, Master,** and **Arcane**. An Initiate ritual usually has around 12 to 16 runes, while an Arcane ritual can have around 44 to 60. Before choosing, you can see a small difficulty gauge beside each offer and its tier in the offer tooltip. This shows how demanding the ritual will be without revealing the offer's hidden enchantments.
+There are six difficulty tiers: **Initiate, Apprentice, Adept, Expert, Master,** and **Arcane**. Before choosing, you can see a six-step complexity mark beside each bookmark and its tier name on the right page without revealing hidden enchantments.
 
 ## Costs and leaving a ritual
 
 Successful bindings use the selected offer's normal experience and lapis cost. At a regular enchanting table, the three offers consume one, two, or three levels and the same number of lapis. The larger level shown on an offer is the level you need to select it, not the number of levels you lose.
 
-**Failures have a cost by default.** A failed or abandoned ritual consumes the offer's normal experience and lapis, and the enchanting offers are rerolled. This keeps difficult rolls from being retried indefinitely for free. Server owners can change failed rituals to cost lapis only or nothing, and can change whether failures reroll offers.
+**Failures have a cost by default.** A failed or abandoned ritual consumes the offer's normal experience and lapis, and the enchanting offers are rerolled. Server owners can change failed rituals to cost lapis only or nothing, and can change whether failures reroll offers.
 
-You can press **Esc before the first rune arrives** to cancel for free. Once the ritual is underway, pressing Esc asks for a second press to confirm that you want to abandon it. Closing the table, disconnecting, or letting a ritual expire after it has started also counts as an abandoned binding.
+You can press **Esc before the first rune arrives** to cancel for free. Once the ritual is underway, pressing Esc asks for a fresh second press within 3 seconds to confirm abandoning. Closing the table, disconnecting, or letting a ritual expire after it has started also counts as an abandoned binding.
 
 ## Practice without spending anything
 
-Type **`/ritualpractice`** to try a practice ritual without an enchanting table. It uses the real rune patterns and scoring, but does not enchant an item or spend experience or lapis. Add a difficulty number from **0 to 5** to choose a tier, such as **`/ritualpractice 0`** for Initiate or **`/ritualpractice 5`** for Arcane. Without a number, practice starts at tier 2, Adept.
+Type **`/ritualpractice [0-5]`** (default tier 2, Adept) to rehearse with the real rune patterns and scoring at zero
+cost. Near an enchanting table it rehearses right on the physical table with the real camera, tracks, and item glow;
+away from a table it opens the standalone practice screen.
 
 ## Set it up your way
 
-The default ritual shows runes moving around a circular sigil. If you prefer a familiar rhythm-game view, switch to **Classic Lanes** to see them fall toward a binding line. Both layouts use the same patterns and scoring.
-
-Client settings also let you adjust how early runes appear, dim the table behind the ritual, show timing words and numeric scores, reduce motion, use high-contrast runes or a colorblind-friendly palette, adjust ritual sound volume, and turn on a beat cue. Runes have different shapes as well as colors, and the visual count-in means sound is never required. An optional timing assist widens the input windows within the limit set by the server.
-
-For worlds and servers, the configuration can change ritual speed, length, timing, failure costs, score requirements, and whether items or books need rituals. It can also turn the system off to restore ordinary enchanting. Pack makers can customize patterns and how particular enchantments affect difficulty through data packs.
+- **Presentation & comfort:** Choose `AUTO` (Living Grimoire on supported tables), `CINEMATIC`, or classic `SCREEN` mode
+  (or press **`V`** at the table before starting to switch without reopening). Pick `SMOOTH`, `INSTANT`, or `NO_CAMERA`
+  camera behavior, adjust item glow `reactionIntensity`, or enable `reducedFlash` and `reducedMotion`.
+- **Accessibility:** Distinct shapes per lane (triangle, diamond, circle, star), Okabe-Ito colorblind-safe palette on by
+  default, high-contrast outlines, approach-time scaling, optional text judgements and metronome, and server-capped
+  client timing assist. Nothing depends on sound, color, shaders, or particles.
+- **Classic layouts:** In Screen mode, both **Radial** and **Classic Lanes** layouts remain available.
 
 ## Mod compatibility
 
-Immersive Enchanting uses the enchantments chosen by the table, including enchantments added by other mods. Their normal rules still decide what an offer can contain. You do not need an individual integration for every enchantment mod.
+Immersive Enchantment uses the enchantments chosen by the table, including enchantments added by other mods and custom
+fuels tagged `#forge:enchanting_fuels`.
 
-There is dedicated support for **Easy Magic 8.x** and **Apotheosis 7.x**. Easy Magic's persistent table inventory and rerolls continue to work. Apotheosis keeps its own enchanting offers, costs, and table mechanics. Its item infusion recipes require a Stable or Perfect binding; a weaker result leaves the item unchanged and follows the configured failure cost.
-
-The ritual applies to the normal enchanting table and supported enchanting menus. A separate modded enchanting block with its own menu needs its own integration.
+There is dedicated Living Grimoire support for **Easy Magic 8.x** (persistent table inventory, left-shoulder reroll
+medallion, no duplicate floating items) and **Apotheosis 7.x** (Eterna/Quanta/Arcana/Clues stats, exact XP-point costs,
+level caps, and full-binding infusion rules). Unclaimed modded tables are left untouched.
 
 ## Requirements
 
 - **Minecraft 1.20.1** with **Forge 47.x**.
-- Install the mod on both the client and server for multiplayer.
-- Easy Magic and Apotheosis are optional. Neither is needed to use Immersive Enchanting.
+- Install the mod on both the client and server for multiplayer (matching protocol version).
+- Easy Magic and Apotheosis are optional. Neither is needed to use Immersive Enchantment.
 
-For updates, source code, and feedback, visit the [Immersive Enchanting GitHub repository](https://github.com/otectus/ImmersiveEnchanting).
+For updates, source code, and feedback, visit the [Immersive Enchantment GitHub repository](https://github.com/otectus/ImmersiveEnchanting).
