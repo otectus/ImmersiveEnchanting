@@ -19,8 +19,7 @@ public final class RitualKeyMappings {
         @Override
         public boolean isActive() {
             return ClientRitualController.isPlaying() || RitualPracticeScreen.isOpen()
-                    || (com.otectus.immersiveenchantment.client.table.TableFocus.isPracticeMode()
-                    && com.otectus.immersiveenchantment.client.table.TableFocus.activeRitual() != null);
+                    || com.otectus.immersiveenchantment.client.table.TableFocus.isOwned();
         }
 
         @Override
@@ -38,12 +37,30 @@ public final class RitualKeyMappings {
     /** Three anchors arch west, north and east, so they skip down. */
     private static final KeyMapping[] THREE_ANCHORS = {FOUR_ANCHORS[0], FOUR_ANCHORS[2], FOUR_ANCHORS[3]};
 
+    /** Toggle between the Living Grimoire world-space view and classic enchanting screen. */
+    public static final KeyMapping TOGGLE_VIEW = new KeyMapping("key.immersive_enchanting.toggle_view", RITUAL_CONTEXT,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, CATEGORY);
+    /** Toggle the magnified grimoire reading view. */
+    public static final KeyMapping MAGNIFY = new KeyMapping("key.immersive_enchanting.magnify", RITUAL_CONTEXT,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_M, CATEGORY);
+    /** Confirm the focused table action or skip the camera transition into play. */
+    public static final KeyMapping CONFIRM = new KeyMapping("key.immersive_enchanting.confirm", RITUAL_CONTEXT,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_SPACE, CATEGORY);
+
     private static KeyMapping binding(int number, int key) {
         return new KeyMapping("key.immersive_enchanting.bind_rune_" + number, RITUAL_CONTEXT, InputConstants.Type.KEYSYM, key, CATEGORY);
     }
 
     static void register(RegisterKeyMappingsEvent event) {
         for (KeyMapping mapping : FOUR_ANCHORS) event.register(mapping);
+        event.register(TOGGLE_VIEW);
+        event.register(MAGNIFY);
+        event.register(CONFIRM);
+    }
+
+    /** True if the mapping is bound and matches the given key event. */
+    public static boolean matches(KeyMapping mapping, int keyCode, int scanCode) {
+        return !mapping.isUnbound() && mapping.matches(keyCode, scanCode);
     }
 
     /** The binding for each lane of a ritual with this many anchors, in lane order. */

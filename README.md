@@ -1,12 +1,12 @@
 # Immersive Enchantment
 
-**Minecraft 1.20.1 · Forge · Java 17**
+**Minecraft 1.20.1 (Forge · Java 17) & Minecraft 1.21.1 (NeoForge · Java 21)**
 
-Upgrading an existing installation? Follow the [pack and world upgrade guide](docs/UPGRADE.md).
+Upgrading an existing installation? Follow the [pack and world upgrade guide](docs/UPGRADE.md). Full player, server-admin, and pack-author guides live in [`docs/`](docs/README.md).
 
 The enchanting table becomes a **living grimoire** in world space while keeping Minecraft's real table block, menu,
 inventory and enchanting economy underneath. Lay an item onto the table's near cradle, seat lapis (or any
-`#forge:enchanting_fuels`) into the three shoulder sockets, choose one of the three embossed bookmarks on the open
+`#forge:enchanting_fuels` on Forge 1.20.1 / `#c:enchanting_fuels` on NeoForge 1.21.1) into the three shoulder sockets, choose one of the three embossed bookmarks on the open
 grimoire, and press its relief seal. The camera arcs overhead and locks still before the first beat; three or four
 threads of light unspool from the book to the item, and hollow targets stay visible across the item and its enchanted glint.
 
@@ -114,7 +114,7 @@ existing keys and adds presentation and comfort controls:
 |---|---|---|
 | `tablePresentation` | `AUTO` | `AUTO` (Living Grimoire on supported tables), `CINEMATIC` (prefer world table with obstruction notice), or `SCREEN` (classic screen mode) |
 | `cameraMode` | `SMOOTH` | `SMOOTH` (eased glides), `INSTANT` (still snap poses), or `NO_CAMERA` (eye-level or screen fallback) |
-| `reactionIntensity` | 1.0 | scales item-surface hit/miss glow intensity (0.3-1.5) |
+| `reactionIntensity` | 1.0 | scales item-surface hit/miss glow intensity (0.25-1.5) |
 | `reducedFlash` | false | softens peak glow changes while preserving relative grade brightness and shapes |
 | `showFirstPersonHand` | true | brief translucent skin-matched placement sleeve during setup gestures (cleared before count-in) |
 | `showDecorativeShell` | true | table rim overlay, cradle recess and socket metalwork (disable for custom table remodel packs) |
@@ -269,21 +269,27 @@ Client: `/ritualpractice [tier]`.
 ## Compatibility
 
 - **Enchantment mods** need nothing: whatever the table rolls is used as-is, including custom applicability,
-  enchantability, compatibility rules (for example Universal Enchants) and Forge's `#forge:enchanting_fuels`.
-  Unknown enchantments get a generic profile from their rarity, level range and cost curve.
+  enchantability, compatibility rules (for example Universal Enchants), datapack-defined 1.21.1 enchantments, and
+  `#forge:enchanting_fuels` (Forge 1.20.1) / `#c:enchanting_fuels` (NeoForge 1.21.1).
+  Unknown enchantments get a generic profile from their rarity (derived from enchantment weight on 1.21.1), level
+  range and cost curve.
 - **Enchanting-screen mods** keep working. The vanilla screen is never replaced; screens that subclass or replace it
   over a supported menu are handled when they send their enchant click, so their layout is never guessed.
-- **Easy Magic 8.x** (tested with 8.0.1): dedicated adapter with full Living Grimoire support. Persistent table
-  inventory is honored, Easy Magic's floating item renderer is cleanly suppressed while owned to prevent duplicate
-  items, and the reroll action (button 4) is exposed on the table's left shoulder medallion with its catalyst count
-  without ever triggering a ritual.
-- **Apotheosis 7.x** (tested with 7.4.8, Placebo 8.6.3, Apothic Attributes 1.3.7): dedicated adapter with full Living
-  Grimoire support. Offers come from Apotheosis's own selection; Eterna, Quanta, Arcana and Clues display in the table
-  status strip; exact XP-point costs display on the grimoire page; its advancement trigger receives the table stats.
-  Level caps and treasure status come from Apotheosis's configuration. Infusion recipes need a full (Stable or Perfect)
-  binding; a partial binding is charged as a failure and leaves the item unchanged without playing a victorious finish.
-  Eleven of Apotheosis's own enchantments have bundled ritual themes, and Life-Mending and Knowledge of the Ages are
-  Expert or harder and as hard to lose as the primary binding.
+- **Easy Magic** (Forge 1.20.1: Easy Magic 8.x, tested with 8.0.1; NeoForge 1.21.1: Easy Magic 21.1.x, tested with
+  21.1.4 + Puzzles Lib 21.1.66): dedicated adapter with full Living Grimoire support. Persistent table inventory is
+  honored, Easy Magic's floating item renderer is cleanly suppressed while owned to prevent duplicate items, Easy
+  Magic's clue projection (`ModEnchantmentMenu#clues` on 1.21.1) is surfaced on the grimoire pages, and the reroll
+  action (button 4) is exposed on the table's left shoulder medallion with its catalyst count without ever triggering
+  a ritual.
+- **Apotheosis 7.x (Forge 1.20.1) & Apothic Enchanting 1.6.x (NeoForge 1.21.1)** (Forge tested with Apotheosis 7.4.8,
+  Placebo 8.6.3, Apothic Attributes 1.3.7; NeoForge tested with Apothic Enchanting 1.6.4, Placebo 9.9.4, Apothic
+  Attributes 2.11.0, Patchouli 1.21.1-93): dedicated adapter with full Living Grimoire support. Offers come from
+  Apotheosis / Apothic Enchanting's own selection; Eterna, Quanta, Arcana and Clues display in the table status strip;
+  exact XP-point costs display on the grimoire page; its advancement trigger receives the table stats. Level caps and
+  treasure status come from the mod's configuration. Infusion recipes need a full (Stable or Perfect) binding; a partial
+  binding is charged as a failure and leaves the item unchanged without playing a victorious finish. Bundled ritual
+  themes cover the target version's enchantments (`apotheosis:*` on 1.20.1; `apothic_enchanting:*` on 1.21.1), with
+  Life-Mending and Knowledge of the Ages marked Expert or harder and protected as primary.
 - **Other enchanting blocks and custom adapters** retain safe menu-specific screen interception unless they opt into
   world presentation through `EnchantingContextAdapter#tablePresentation` and `supportsPhysicalTableClient`.
 - Clients need the mod: the network channel is required on both sides.
@@ -306,7 +312,8 @@ An `EnchantingContextAdapter` claims menus by type (`supportsMenu`, which also r
 - `apply` charges and applies a resolved outcome, validating before mutating anything.
 - `passThrough` performs the normal enchant for exempt players.
 - `maxLevel` and `isTreasure` (optional) report the system's own level caps and treasure rules, when they differ
-  from the enchantment's vanilla values.
+  from the enchantment's vanilla values. On NeoForge 1.21.1, these take `Holder<Enchantment>` instead of `Enchantment`
+  to match Minecraft 1.21.1's datapack-driven dynamic enchantment registry.
 
 The resolved list is always a subset of the plan at equal or lower levels, and must not be re-validated against
 vanilla rules.
@@ -326,10 +333,19 @@ the first ritual that binds something and `immersive_enchanting:perfect_binding`
 The network protocol is `3` (adding world-table context, private page updates, validated transfers, request
 correlation and sanitized public observer sync); `PatternGenerator.VERSION` remains `1`. Clients and servers must match.
 
+## Documentation
+
+Complete player and pack-maker documentation is available in [`docs/README.md`](docs/README.md):
+
+- **Players:** [Getting Started](docs/GETTING_STARTED.md) · [Enchanting Rituals](docs/ENCHANTING_RITUALS.md) · [Books, Anvils & Grindstones](docs/ANVIL_AND_GRINDSTONE.md) · [Living Grimoire & Accessibility](docs/WORKSTATIONS_AND_ACCESSIBILITY.md) · [FAQ & Troubleshooting](docs/FAQ.md)
+- **Server Owners & Pack Makers:** [Commands & Permissions](docs/COMMANDS.md) · [Configuration](docs/CONFIGURATION.md) · [Pack Authors & Datapacks](docs/PACK_AUTHORS.md) · [Compatibility & Java API](docs/COMPATIBILITY.md)
+
 ## Building and testing
 
-Use JDK 17 and the Gradle wrapper. The single Forge target reads its identity from `gradle.properties`.
-A clean build writes `build/libs/immersive-enchantment-1.1.2.jar`. Use the matching version if you change
+### Forge 1.20.1 (repository root)
+
+Use JDK 17 and the Gradle wrapper. The Forge target reads its identity from `gradle.properties`.
+A clean build writes `build/libs/immersive-enchantment-1.3.0.jar`. Use the matching version if you change
 `mod_version`. For isolated production checks, `reobfSmokeAgentJar` writes a separate QA mod to `build/qa/`.
 Keep it out of distributions and regular saves. In a disposable test instance install the production JAR
 and QA mod and set `-Dimmersive_enchanting.smoketest.output=<absolute-instance-path>/smoketest`.
@@ -344,6 +360,26 @@ compare public signatures. See [release verification](docs/VERIFICATION.md) for 
 ./gradlew runClient -PsmokeTest  # client agent: Living Grimoire + screen regression, writes smoketest-result.json
 ./gradlew runClient -PsmokeTest -PcompatMods=apotheosis -PsmokeExpect=apotheosis   # or easymagic
 ./gradlew runGameTestServer -PcompatMods=apotheosis   # or easymagic
+```
+
+### NeoForge 1.21.1 (`neoforge-1.21.1/`)
+
+Use JDK 21 and the Gradle wrapper inside `neoforge-1.21.1/`. A clean build writes
+`neoforge-1.21.1/build/libs/immersive-enchantment-neoforge-1.21.1-1.3.0.jar`, runs the JUnit suite, and validates
+JAR contents (`checkJarContents`). `smokeAgentJar` builds the optional QA companion into `neoforge-1.21.1/build/qa/`.
+See [NeoForge 1.21.1 port report](docs/NEOFORGE_1.21.1_PORT_REPORT.md),
+[cross-loader parity](docs/CROSS_LOADER_PARITY.md), and
+[NeoForge 1.21.1 testing report](docs/NEOFORGE_1.21.1_TESTING.md).
+
+```
+cd neoforge-1.21.1
+./gradlew build                                                                      # production JAR + JUnit + checkJarContents
+./gradlew runGameTestServer                                                          # vanilla + datapack GameTests
+./gradlew runGameTestServer -PcompatMods=apothic_enchanting                          # Apothic Enchanting 1.6.x GameTests
+./gradlew runGameTestServer -PcompatMods=easymagic                                   # Easy Magic 21.1.x GameTests
+./gradlew runClient -PsmokeTest                                                      # Living Grimoire + classic screen smoke test
+./gradlew runClient -PsmokeTest -PcompatMods=apothic_enchanting -PsmokeExpect=apotheosis
+./gradlew runClient -PsmokeTest -PcompatMods=easymagic -PsmokeExpect=easymagic
 ```
 
 Sounds are synthesized by `tools/generate_sounds.py` (numpy and sox), pixel-art table textures by

@@ -12,6 +12,7 @@ import com.otectus.immersiveenchantment.network.TableTransferC2S;
 import com.otectus.immersiveenchantment.table.TableFrame;
 import com.otectus.immersiveenchantment.table.TableGeometry;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -264,7 +265,7 @@ public final class TableInput {
         if (TableFocus.stage() == Stage.MOVING_TO_PLAY) {
             if (fresh && keyCode == GLFW.GLFW_KEY_ESCAPE) {
                 TableFocus.cancelMoveToPlay();
-            } else if (fresh && keyCode == GLFW.GLFW_KEY_SPACE) {
+            } else if (fresh && RitualKeyMappings.matches(RitualKeyMappings.CONFIRM, keyCode, scanCode)) {
                 TableCamera.skipTransition();
             }
             return true;
@@ -304,14 +305,26 @@ public final class TableInput {
         }
 
         // Toggle between Living Grimoire and classic screen before play.
-        if (keyCode == GLFW.GLFW_KEY_V && !TableFocus.drawerOpen()) {
+        if (RitualKeyMappings.matches(RitualKeyMappings.TOGGLE_VIEW, keyCode, scanCode) && !TableFocus.drawerOpen()) {
             TableFocus.togglePresentation();
             return true;
         }
 
         // Magnifier reading aid toggle.
-        if (keyCode == GLFW.GLFW_KEY_M && !TableFocus.drawerOpen()) {
+        if (RitualKeyMappings.matches(RitualKeyMappings.MAGNIFY, keyCode, scanCode) && !TableFocus.drawerOpen()) {
             TableFocus.togglePageMagnified();
+            return true;
+        }
+
+        // Chat / command keys exit table focus and open ChatScreen on the next tick.
+        boolean command = mc.options.keyCommand.matches(keyCode, scanCode);
+        if ((command || mc.options.keyChat.matches(keyCode, scanCode))
+                && !RitualKeyMappings.matches(RitualKeyMappings.CONFIRM, keyCode, scanCode)) {
+            TableFocus.release(true);
+            if (mc.player != null) mc.player.closeContainer();
+            mc.tell(() -> {
+                if (mc.screen == null && mc.player != null) mc.setScreen(new ChatScreen(command ? "/" : ""));
+            });
             return true;
         }
 
@@ -346,7 +359,8 @@ public final class TableInput {
             narrateFocus(target);
             return true;
         }
-        if (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER) {
+        if (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER
+                || RitualKeyMappings.matches(RitualKeyMappings.CONFIRM, keyCode, scanCode)) {
             PickPart focus = TableFocus.keyboardFocus();
             if (focus == PickPart.NONE) focus = TableFocus.hoveredPart();
             if (focus != PickPart.NONE) {

@@ -6,6 +6,7 @@ import com.mojang.math.Axis;
 import com.otectus.immersiveenchantment.ImmersiveEnchantment;
 import com.otectus.immersiveenchantment.client.ClientRitual;
 import com.otectus.immersiveenchantment.client.render.Palette;
+import com.otectus.immersiveenchantment.client.table.FocusCoordinatorBridge;
 import com.otectus.immersiveenchantment.client.table.ObservedTables;
 import com.otectus.immersiveenchantment.client.table.TableCamera;
 import com.otectus.immersiveenchantment.client.table.TableFocus;
@@ -84,7 +85,9 @@ public final class TableSceneRenderer {
             long frameId = TableFocus.renderFrameId();
             TableProjector.capture(event, frameId);
             rendererReady = true;
-            if (TableFocus.isOwned() && !TableFocus.emergencyLinearFallback() && !TableCamera.verifyRenderedCamera(event.getCamera().getPosition())) {
+            if (!FocusCoordinatorBridge.hasOtherOwner(TableFocus.OWNER_ID)
+                    && TableFocus.isOwned() && !TableFocus.emergencyLinearFallback()
+                    && !TableCamera.verifyRenderedCamera(event.getCamera().getPosition())) {
                 String reason = TableCamera.lastFallbackReason();
                 TableFocus.fallbackMidSong(reason != null ? reason : "camera_lost");
             }

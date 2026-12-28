@@ -1,0 +1,11 @@
+{
+  "priority": 0,
+  "selector": {
+    "enchantments": [
+      "apothic_enchanting:crescendo_of_bolts"
+    ]
+  },
+  "presentation": {
+    "theme": "immersive_enchanting:storm"
+  }
+}

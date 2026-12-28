@@ -1,0 +1,286 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'eclipse'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+version = mod_version
+group = mod_group
+base {
+    archivesName = "${mod_archive}-neoforge-${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets {
+    gameTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+    smokeTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+configurations {
+    gameTestImplementation.extendsFrom implementation
+    gameTestCompileOnly.extendsFrom compileOnly
+    gameTestRuntimeOnly.extendsFrom runtimeOnly
+    smokeTestImplementation.extendsFrom implementation
+    smokeTestCompileOnly.extendsFrom compileOnly
+    smokeTestRuntimeOnly.extendsFrom runtimeOnly
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        configureEach {
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            logLevel = org.slf4j.event.Level.INFO
+        }
+        client {
+            client()
+            if (project.hasProperty('smokeTest')) {
+                def profile = file(project.findProperty('smokeRunDir') ?: 'run')
+                gameDirectory = profile
+                sourceSet = sourceSets.smokeTest
+                systemProperty 'immersive_enchanting.smoketest.output', new File(profile, 'smoketest').absolutePath
+                if (project.hasProperty('smokeExpect')) {
+                    systemProperty 'immersive_enchanting.smoketest.expect', project.property('smokeExpect').toString()
+                }
+            } else {
+                gameDirectory = project.file('run')
+            }
+        }
+        server {
+            server()
+            gameDirectory = project.file('run-server')
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-gametest')
+            sourceSet = sourceSets.gameTest
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+            if (project.hasProperty('includeGameTests') || gradle.startParameter.taskNames.any { it.contains('GameTest') || it.contains('gameTest') }) {
+                sourceSet sourceSets.gameTest
+            }
+        }
+        if (project.hasProperty('smokeTest')) {
+            immersive_enchanting_smoketest {
+                sourceSet sourceSets.smokeTest
+            }
+        }
+    }
+
+    unitTest {
+        enable()
+        testedMod = mods."${mod_id}"
+    }
+}
+
+neoForge.addModdingDependenciesTo(sourceSets.gameTest)
+neoForge.addModdingDependenciesTo(sourceSets.smokeTest)
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    // Apothic Enchanting adapter (compat/apotheosis): compiled against real NeoForge 1.21.1 classes,
+    // reached only when apothic_enchanting is loaded at runtime.
+    compileOnly "maven.modrinth:apothic-enchanting:${apothic_enchanting_modrinth_id}"
+    compileOnly "maven.modrinth:placebo:${placebo_modrinth_id}"
+
+    // Optional real enchanting-table mods for compatibility test runs:
+    //   -PcompatMods=apothic_enchanting (or apotheosis)
+    //   -PcompatMods=easymagic
+    if (project.hasProperty('compatMods')) {
+        def wanted = project.property('compatMods').toString().split(',')*.trim()
+        if (wanted.contains('apothic_enchanting') || wanted.contains('apotheosis')) {
+            runtimeOnly "maven.modrinth:apothic-enchanting:${apothic_enchanting_modrinth_id}"
+            runtimeOnly "maven.modrinth:placebo:${placebo_modrinth_id}"
+            runtimeOnly "maven.modrinth:apothic-attributes:${apothic_attributes_modrinth_id}"
+            runtimeOnly "maven.modrinth:patchouli:${patchouli_modrinth_id}"
+        }
+        if (wanted.contains('easymagic')) {
+            runtimeOnly "maven.modrinth:easy-magic:${easy_magic_modrinth_id}"
+            runtimeOnly "maven.modrinth:puzzles-lib:${puzzles_lib_modrinth_id}"
+        }
+    }
+
+    testImplementation "org.junit.jupiter:junit-jupiter:${junit_version}"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher:${junit_platform_version}"
+}
+
+// Keep Java constants and NeoForge metadata in lockstep.
+def identityDir = layout.buildDirectory.dir('generated/sources/identity')
+def generateIdentity = tasks.register('generateModIdentity') {
+    inputs.properties id: mod_id, owner: mod_group, name: mod_name, archive: mod_archive, version: mod_version
+    outputs.dir identityDir
+    doLast {
+        def source = identityDir.get().file("${mod_group.replace('.', '/')}/ModIdentity.java").asFile
+        source.parentFile.mkdirs()
+        source.text = """package ${mod_group};
+
+public final class ModIdentity {
+    public static final String ID = "${mod_id}";
+    public static final String NAME = "${mod_name}";
+    public static final String ARCHIVE = "${mod_archive}";
+    public static final String VERSION = "${mod_version}";
+    private ModIdentity() {}
+}
+"""
+    }
+}
+sourceSets.main.java.srcDir(generateIdentity)
+
+tasks.named('processResources', ProcessResources).configure {
+    filteringCharset = 'UTF-8'
+    def properties = [
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_version            : mod_version,
+            mod_license            : mod_license,
+            mod_authors            : mod_authors,
+            minecraft_version_range: minecraft_version_range,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range
+    ]
+    inputs.properties properties
+    filesMatching('META-INF/neoforge.mods.toml') { expand properties }
+}
+
+tasks.named('processSmokeTestResources', ProcessResources).configure {
+    filteringCharset = 'UTF-8'
+    def properties = [
+            mod_version            : mod_version,
+            mod_license            : mod_license,
+            minecraft_version_range: minecraft_version_range,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range
+    ]
+    inputs.properties properties
+    filesMatching('META-INF/neoforge.mods.toml') { expand properties }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.compilerArgs.addAll(['-Xmaxerrs', '2000'])
+}
+
+test {
+    useJUnitPlatform()
+    workingDir = projectDir
+    testLogging {
+        events 'failed'
+        exceptionFormat 'full'
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest.attributes(
+            'Specification-Title': mod_id,
+            'Specification-Vendor': mod_authors,
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': mod_version,
+            'Implementation-Vendor': mod_authors
+    )
+}
+
+// Separate integration agent for production-mapped, isolated QA clients only.
+tasks.register('smokeAgentJar', Jar) {
+    archiveClassifier = 'smoke-agent'
+    destinationDirectory = layout.buildDirectory.dir('qa')
+    from sourceSets.smokeTest.output
+}
+
+tasks.register('checkJarContents') {
+    dependsOn tasks.named('jar')
+    def jarFile = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    inputs.file(jarFile)
+    outputs.upToDateWhen { false }
+    doLast {
+        def problems = []
+        def entries = [] as Set
+        def forbidden = ['net/minecraftforge/', 'dev/shadowsoffire/apotheosis/', 'org/junit/',
+                         'com/otectus/immersiveenchantment/smoketest/', 'com/otectus/immersiveenchantment/test/']
+        def bytecodeHits = [:].withDefault { [] }
+        new java.util.zip.ZipFile(jarFile.get().asFile).withCloseable { zip ->
+            zip.entries().each { entry ->
+                entries << entry.name
+                if (entry.name.endsWith('.class')) {
+                    def text = new String(zip.getInputStream(entry).withCloseable { it.bytes }, 'ISO-8859-1')
+                    forbidden.each { prefix ->
+                        if (text.contains(prefix)) bytecodeHits[prefix] << entry.name
+                    }
+                }
+            }
+        }
+        ['META-INF/neoforge.mods.toml', 'immersive_enchanting.mixins.json',
+         'assets/immersive_enchanting/lang/en_us.json',
+         'assets/immersive_enchanting/sounds.json',
+         'assets/immersive_enchanting/shaders/core/item_reaction.json',
+         'data/immersive_enchanting/advancement/root.json',
+         'data/immersive_enchanting/advancement/first_binding.json',
+         'data/immersive_enchanting/advancement/perfect_binding.json',
+         'data/immersive_enchanting/immersive_enchanting/pattern_sets/default.json'].each {
+            if (!entries.contains(it)) problems << "missing required entry: ${it}"
+        }
+        ['META-INF/mods.toml', 'immersive_enchanting.refmap.json'].each {
+            if (entries.contains(it)) problems << "Forge-era file must not be packaged: ${it}"
+        }
+        def plural = entries.findAll { it ==~ /data\/[^\/]+\/(advancements|recipes|loot_tables|tags\/items|tags\/blocks)\/.*/ }
+        if (!plural.isEmpty()) problems << "1.20.1 plural data folder(s): ${plural.take(5)}"
+        bytecodeHits.each { prefix, hits ->
+            problems << "forbidden bytecode reference '${prefix}' in ${hits.take(5)}"
+        }
+        if (!problems.isEmpty()) {
+            throw new GradleException("checkJarContents failed:\n - " + problems.join('\n - '))
+        }
+        logger.lifecycle("checkJarContents: ${jarFile.get().asFile.name} verified (${entries.size()} entries).")
+    }
+}
+
+tasks.named('check').configure {
+    dependsOn 'checkJarContents'
+}
+
+afterEvaluate {
+    tasks.named('runGameTestServer') {
+        def logFile = file('run-gametest/logs/latest.log')
+        doFirst { logFile.delete() }
+        doLast {
+            String log = logFile.exists() ? logFile.getText('UTF-8') : ''
+            if (!(log =~ /All \d+ required tests passed/)) {
+                def failed = (log =~ /(\d+) required tests failed/)
+                throw new GradleException(failed.find()
+                        ? "${failed.group(1)} required GameTest(s) failed; see ${logFile}"
+                        : "The GameTest server did not report a result; see ${logFile}")
+            }
+        }
+    }
+}

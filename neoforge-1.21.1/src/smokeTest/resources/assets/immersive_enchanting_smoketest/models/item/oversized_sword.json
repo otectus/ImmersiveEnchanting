@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/diamond_sword",
+  "display": {
+    "fixed": {
+      "rotation": [0, 180, 0],
+      "scale": [1.8, 1.8, 1.8]
+    }
+  }
+}

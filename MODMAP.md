@@ -126,7 +126,7 @@ and projected lane views draw their strike geometry through `RitualRenderer.play
   before the profile bypass, and `SessionEvents` sends the denial with the preview (`OfferDifficultyS2C.denials`), which the
   screen shows as a dimmed gauge and a red tooltip line. Protocol `ModNetwork.VERSION` was `2`. `advancement/ModAdvancements`
   awards `first_binding` and `perfect_binding` from `finish`; core functionality never depends on them.
-- Living Grimoire (unreleased on `1.1.2` baseline): Protocol `ModNetwork.VERSION` bumped to `"3"`, while
+- The Living Grimoire in `1.3.0` bumps `ModNetwork.VERSION` to `"3"`, while
   `PatternGenerator.VERSION` remains `1`. Real `EnchantmentMenu` and `EnchantmentScreen` remain open underneath while
   `TableFocus` owns presentation; `ScreenEvent.Render.Pre` suppresses vanilla container draw and `TableHudOverlay`
   replaces legacy `Render.Post` draw so nothing double-paints. Projection matrices are captured at

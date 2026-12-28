@@ -75,17 +75,20 @@ away from a table it opens the standalone practice screen.
 
 ## Mod compatibility
 
-Immersive Enchantment uses the enchantments chosen by the table, including enchantments added by other mods and custom
-fuels tagged `#forge:enchanting_fuels`.
+Immersive Enchantment uses the enchantments chosen by the table, including enchantments added by other mods, 1.21.1
+datapack enchantments, and custom fuels tagged `#forge:enchanting_fuels` (Forge 1.20.1) or `#c:enchanting_fuels`
+(NeoForge 1.21.1).
 
-There is dedicated Living Grimoire support for **Easy Magic 8.x** (persistent table inventory, left-shoulder reroll
-medallion, no duplicate floating items) and **Apotheosis 7.x** (Eterna/Quanta/Arcana/Clues stats, exact XP-point costs,
-level caps, and full-binding infusion rules). Unclaimed modded tables are left untouched.
+There is dedicated Living Grimoire support for **Easy Magic** (`8.x` on Forge 1.20.1; `21.1.x` on NeoForge 1.21.1 —
+persistent table inventory, left-shoulder reroll medallion with catalyst count, clue projection, no duplicate floating
+items) and **Apotheosis 7.x** (Forge 1.20.1) / **Apothic Enchanting 1.6.x** (NeoForge 1.21.1 — Eterna/Quanta/Arcana/Clues
+stats, exact XP-point costs, level caps, and full-binding infusion rules). Unclaimed modded tables are left untouched.
 
 ## Requirements
 
-- **Minecraft 1.20.1** with **Forge 47.x**.
-- Install the mod on both the client and server for multiplayer (matching protocol version).
-- Easy Magic and Apotheosis are optional. Neither is needed to use Immersive Enchantment.
+- **Forge 1.20.1:** Minecraft `1.20.1`, Forge `47.x`, Java `17`.
+- **NeoForge 1.21.1:** Minecraft `1.21.1`, NeoForge `21.1.150+`, Java `21`.
+- Install the matching mod build on both the client and server for multiplayer (network protocol `3`).
+- Easy Magic and Apotheosis / Apothic Enchanting are optional. Neither is needed to use Immersive Enchantment.
 
 For updates, source code, and feedback, visit the [Immersive Enchantment GitHub repository](https://github.com/otectus/ImmersiveEnchanting).

@@ -268,6 +268,7 @@ public final class TableCamera {
         renderedFramesWithOverride = 0;
         cameraMixinFrames = 0;
         driftFrames = 0;
+        FocusCoordinatorBridge.release(TableFocus.OWNER_ID);
     }
 
     // ---- CameraMixin & ViewportEvent hooks -----------------------------------------------------------------------

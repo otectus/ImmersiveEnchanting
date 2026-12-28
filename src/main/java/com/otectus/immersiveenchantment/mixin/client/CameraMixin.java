@@ -1,6 +1,8 @@
 package com.otectus.immersiveenchantment.mixin.client;
 
+import com.otectus.immersiveenchantment.client.table.FocusCoordinatorBridge;
 import com.otectus.immersiveenchantment.client.table.TableCamera;
+import com.otectus.immersiveenchantment.client.table.TableFocus;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
@@ -26,6 +28,7 @@ public abstract class CameraMixin {
     @Inject(method = "setup", at = @At("TAIL"), require = 0)
     private void immersiveenchantment$tableCamera(BlockGetter level, Entity entity, boolean detachedView,
                                                  boolean mirrored, float partialTick, CallbackInfo ci) {
+        if (FocusCoordinatorBridge.hasOtherOwner(TableFocus.OWNER_ID)) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc == null || mc.gameRenderer == null || (Object) this != mc.gameRenderer.getMainCamera()) return;
         TableCamera.Pose pose = TableCamera.onCameraSetup((Camera) (Object) this, partialTick);

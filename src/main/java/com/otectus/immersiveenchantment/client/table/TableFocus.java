@@ -58,6 +58,8 @@ import java.util.UUID;
  * replacing or closing them, and delegates all timed ritual authority to {@link ClientRitualController}.
  */
 public final class TableFocus {
+    public static final String OWNER_ID = "immersive_enchanting";
+
     public enum Stage {
         ORDINARY,
         ATTACHING,
@@ -503,6 +505,7 @@ public final class TableFocus {
         frame = new TableFrame(msg.pos(), msg.approachSide(), msg.surfaceHeight());
         TableSceneRenderer.resetBook();
         captureIdleBookPose(mc, msg.pos());
+        FocusCoordinatorBridge.acquire(OWNER_ID, TableFocus::forceAbortFocus);
         if (!TableCamera.begin(frame, 4)) {
             String reason = TableCamera.lastFallbackReason();
             fallbackBeforePlay(reason != null ? reason : "camera_unreadable");
@@ -777,7 +780,9 @@ public final class TableFocus {
 
         var approach = TableFrame.resolveApproach(tablePos, mc.player.position(), mc.player.getLookAngle());
         TableFrame practiceFrame = TableFrame.standard(tablePos, approach);
+        FocusCoordinatorBridge.acquire(OWNER_ID, TableFocus::forceAbortFocus);
         if (!TableCamera.begin(practiceFrame, tier >= 2 ? 4 : 3)) {
+            FocusCoordinatorBridge.release(OWNER_ID);
             return false;
         }
         if (!TableCamera.moveToPlay(tier >= 2 ? 4 : 3)) {
@@ -922,6 +927,17 @@ public final class TableFocus {
             release(false);
             return;
         }
+        if (mc.player.hurtTime > 0) {
+            boolean wasPractice = practiceMode;
+            Screen oldPractice = practiceHostScreen;
+            release(false);
+            if (wasPractice) {
+                if (mc.screen == oldPractice) mc.setScreen(null);
+            } else {
+                mc.player.closeContainer();
+            }
+            return;
+        }
         if (practiceMode) {
             if (mc.screen != practiceHostScreen || frame == null
                     || !mc.level.getBlockState(frame.pos()).is(Blocks.ENCHANTING_TABLE)
@@ -1004,12 +1020,28 @@ public final class TableFocus {
         }
     }
 
+    /** Immediately aborts active table focus or camera exit glide when preempted by another focus owner. */
+    public static void forceAbortFocus() {
+        Minecraft mc = Minecraft.getInstance();
+        boolean wasPractice = practiceMode;
+        Screen oldPractice = practiceHostScreen;
+        Screen oldHost = hostScreen;
+        release(false);
+        if (wasPractice) {
+            if (mc != null && mc.screen == oldPractice) mc.setScreen(null);
+        } else if (oldHost != null && mc != null && mc.screen == oldHost && mc.player != null) {
+            mc.player.closeContainer();
+        }
+        if (ClientRitualController.isActive()) ClientRitualController.onScreenClosed();
+    }
+
     /** Single idempotent cleanup path releasing camera, input, buffers and state. */
     public static void release(boolean smooth) {
         TableInput.reset();
         TableSceneRenderer.resetBook();
         ItemReactionRenderer.reset();
         TableCamera.release(smooth);
+        if (!TableCamera.isOverriding()) FocusCoordinatorBridge.release(OWNER_ID);
         TableProjector.clear();
         stage = Stage.ORDINARY;
         hostScreen = null;

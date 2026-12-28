@@ -1,0 +1,11 @@
+{
+  "priority": 0,
+  "selector": {
+    "enchantments": [
+      "apothic_enchanting:icy_thorns"
+    ]
+  },
+  "presentation": {
+    "theme": "immersive_enchanting:frost"
+  }
+}

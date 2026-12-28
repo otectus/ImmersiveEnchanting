@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.otectus.immersiveenchantment.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EnchantmentMenuAccessor",
+    "EnchantmentMenuMixin",
+    "ServerGamePacketListenerMixin"
+  ],
+  "client": [
+    "client.MultiPlayerGameModeMixin",
+    "client.CameraMixin",
+    "client.GameRendererMixin",
+    "client.BlockEntityRenderDispatcherMixin",
+    "client.EnchantmentTableParticlesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

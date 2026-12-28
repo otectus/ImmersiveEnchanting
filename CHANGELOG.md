@@ -3,14 +3,33 @@
 All notable changes to Immersive Enchantment are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased] - The Living Grimoire
+## 1.3.0 - 2026-12-21
 
-Immersive Enchantment is the successor name for Immersive Enchanting. Replace the old JAR on every instance.
-The Forge ID, pack namespaces, API, commands, controls, settings and network protocol remain compatible.
+**The Living Grimoire**
+
+Immersive Enchantment is the successor name for Immersive Enchanting. Replace the old JAR with
+`immersive-enchantment-1.3.0.jar` on every client and server. The Forge ID, pack namespaces, API, commands,
+controls and settings are preserved. Multiplayer requires matching versions because the network protocol changed.
 See [upgrade and rollback instructions](docs/UPGRADE.md).
 
 ### Added
 
+- **NeoForge 1.21.1 port (`neoforge-1.21.1/`).** Added a full, independently buildable Minecraft 1.21.1 NeoForge
+  (Java 21 / ModDevGradle) implementation (`immersive-enchantment-neoforge-1.21.1-1.3.0.jar`) alongside the preserved
+  Forge 1.20.1 build, achieving complete gameplay, Living Grimoire rendering, networking, configuration, datapack,
+  public API, and third-party compatibility parity:
+  - Native 1.21.1 datapack enchantment registry (`Holder<Enchantment>`, `EnchantmentTags.CURSE`/`TREASURE`, weight-to-rarity
+    compatibility mapping preserving 1.20.1 difficulty scores) and `DataComponents` item preservation (`CUSTOM_NAME`,
+    `LORE`, `CUSTOM_DATA`, durability, modded components, `DYED_COLOR`, `ENCHANTMENT_GLINT_OVERRIDE`, `STORED_ENCHANTMENTS`).
+  - Native NeoForge 1.21.1 `CustomPacketPayload` + `StreamCodec` networking (protocol version `3`) with strict
+    server authority and physical-side isolation.
+  - Native 1.21.1 Living Grimoire rendering pipeline (`RenderLevelStageEvent`, `RenderFrameEvent`, `RenderGuiLayerEvent`,
+    `POSITION_TEX_COLOR` `item_reaction` core shader, 1.21.1 `GuiGraphics` sprite & 9-slice rendering, `EnchantingTableBlock`
+    subclass support).
+  - Native compatibility adapters for **Apothic Enchanting 1.6.x** (`apothic_enchanting`, Placebo 9.9.x, Eterna/Quanta/Arcana/Stability/Clues,
+    exact XP-point costs, infusion full-binding enforcement, updated `apothic_enchanting:*` bundled profiles) and
+    **Easy Magic 21.1.x** (`easymagic`, Puzzles Lib 21.1.x, persistent inventory, `ModEnchantmentMenu#clues` projection,
+    reroll button 4 preservation, floating item renderer suppression, world-table rehearsal on `easymagic:enchanting_table`).
 - **World-space Living Grimoire enchanting table (`tablePresentation = AUTO`).** Supported enchanting tables (Vanilla,
   Easy Magic, Apotheosis) open into a hands-on three-quarter view while keeping the real `EnchantmentMenu` and screen
   alive underneath — no duplicate station, no parallel table inventory, no forced tutorial.
@@ -49,6 +68,9 @@ See [upgrade and rollback instructions](docs/UPGRADE.md).
 
 ### Changed
 
+- Keycaps and judgement notices now have white borders. Mixed chords show each lane's result separately.
+- Book text follows the projected page centers. Practice instructions, accuracy and combo have dedicated space,
+  and the receipt aligns labels and values in columns.
 - **Network protocol bumped to `3`** (`ModNetwork.VERSION = "3"`; `PatternGenerator.VERSION` unchanged at `1`) to carry
   table context, private page summaries, server-validated placement/retrieval intents, request correlation and
   sanitized observer sync. Clients and servers must match.

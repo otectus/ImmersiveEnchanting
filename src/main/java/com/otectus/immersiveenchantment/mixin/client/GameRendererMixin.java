@@ -1,7 +1,9 @@
 package com.otectus.immersiveenchantment.mixin.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.otectus.immersiveenchantment.client.table.FocusCoordinatorBridge;
 import com.otectus.immersiveenchantment.client.table.TableCamera;
+import com.otectus.immersiveenchantment.client.table.TableFocus;
 import net.minecraft.client.renderer.GameRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,6 +15,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GameRendererMixin {
     @Inject(method = "bobView", at = @At("HEAD"), cancellable = true, require = 0)
     private void immersiveenchantment$noBobWhileFocused(PoseStack poseStack, float partialTick, CallbackInfo ci) {
-        if (TableCamera.ownsCamera()) ci.cancel();
+        if (!FocusCoordinatorBridge.hasOtherOwner(TableFocus.OWNER_ID) && TableCamera.ownsCamera()) ci.cancel();
     }
 }

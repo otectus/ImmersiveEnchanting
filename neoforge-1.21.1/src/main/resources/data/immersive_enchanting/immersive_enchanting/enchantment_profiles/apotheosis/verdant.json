@@ -1,0 +1,15 @@
+{
+  "priority": 0,
+  "selector": {
+    "enchantments": [
+      "apothic_enchanting:life_mending",
+      "apothic_enchanting:natures_blessing",
+      "apothic_enchanting:growth_serum",
+      "apothic_enchanting:boon_of_the_earth",
+      "apothic_enchanting:scavenger"
+    ]
+  },
+  "presentation": {
+    "theme": "immersive_enchanting:verdant"
+  }
+}

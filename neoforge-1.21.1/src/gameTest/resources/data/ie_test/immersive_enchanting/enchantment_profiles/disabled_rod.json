@@ -1,0 +1,9 @@
+{
+  "priority": 100,
+  "selector": {
+    "enchantments": ["ie_test:profile_disabled"]
+  },
+  "behavior": {
+    "enabled": false
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.ie_test.odd_binding"
+  },
+  "max_cost": {
+    "base": 120,
+    "per_level_above_first": 0
+  },
+  "max_level": 6,
+  "min_cost": {
+    "base": 37,
+    "per_level_above_first": -3
+  },
+  "slots": [
+    "any"
+  ],
+  "supported_items": "#minecraft:enchantable/durability",
+  "weight": 1
+}

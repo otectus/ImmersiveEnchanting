@@ -8,6 +8,7 @@ import com.otectus.immersiveenchantment.client.render.table.TableHudOverlay;
 import com.otectus.immersiveenchantment.client.render.table.CostRow;
 import com.otectus.immersiveenchantment.network.TablePageUpdateS2C.ActionKind;
 import com.otectus.immersiveenchantment.client.render.table.TableSceneRenderer;
+import com.otectus.immersiveenchantment.client.table.FocusCoordinatorBridge;
 import com.otectus.immersiveenchantment.client.table.TableCamera;
 import com.otectus.immersiveenchantment.client.table.TableFocus;
 import com.otectus.immersiveenchantment.client.table.TableInput;
@@ -45,6 +46,7 @@ import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -117,6 +119,7 @@ public final class EnchantmentScreenHooks {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onComputeFov(ViewportEvent.ComputeFov event) {
+        if (FocusCoordinatorBridge.hasOtherOwner(TableFocus.OWNER_ID)) return;
         if (event.usedConfiguredFov() && TableCamera.isOverriding()) {
             event.setFOV(TableCamera.overrideFov(event.getFOV()));
         }
@@ -124,6 +127,7 @@ public final class EnchantmentScreenHooks {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onComputeCameraAngles(ViewportEvent.ComputeCameraAngles event) {
+        if (FocusCoordinatorBridge.hasOtherOwner(TableFocus.OWNER_ID)) return;
         if (TableCamera.isOverriding()) {
             event.setRoll(0.0F);
         }
@@ -131,6 +135,7 @@ public final class EnchantmentScreenHooks {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onRenderHand(RenderHandEvent event) {
+        if (FocusCoordinatorBridge.hasOtherOwner(TableFocus.OWNER_ID)) return;
         if (TableCamera.ownsCamera()) {
             event.setCanceled(true);
         }
@@ -138,6 +143,7 @@ public final class EnchantmentScreenHooks {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onBlockHighlight(RenderHighlightEvent.Block event) {
+        if (FocusCoordinatorBridge.hasOtherOwner(TableFocus.OWNER_ID)) return;
         if (TableCamera.ownsCamera()) {
             event.setCanceled(true);
         }
@@ -145,6 +151,7 @@ public final class EnchantmentScreenHooks {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onRenderOverlayPre(RenderGuiOverlayEvent.Pre event) {
+        if (FocusCoordinatorBridge.hasOtherOwner(TableFocus.OWNER_ID)) return;
         if (!TableFocus.isOwned() || !TableCamera.ownsCamera()) return;
         var id = event.getOverlay().id();
         if (id.equals(VanillaGuiOverlay.CROSSHAIR.id())
@@ -431,6 +438,24 @@ public final class EnchantmentScreenHooks {
     @SubscribeEvent
     public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
         TableFocus.onLogout();
+        TableInput.reset();
+        ClientRitualController.onLogout();
+        OfferPreview.clear();
+    }
+
+    @SubscribeEvent
+    public static void onLevelUnload(LevelEvent.Unload event) {
+        if (event.getLevel().isClientSide()) {
+            TableFocus.onLogout();
+            TableInput.reset();
+            ClientRitualController.onLogout();
+            OfferPreview.clear();
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerClone(ClientPlayerNetworkEvent.Clone event) {
+        TableFocus.release(false);
         TableInput.reset();
         ClientRitualController.onLogout();
         OfferPreview.clear();

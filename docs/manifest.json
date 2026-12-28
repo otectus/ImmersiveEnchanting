@@ -1,0 +1,97 @@
+{
+  "project_slug": "immersive-enchantment",
+  "project_title": "Immersive Enchantment",
+  "mod_id": "immersive_enchanting",
+  "publish_to_site": true,
+  "versions": [
+    "1.20.1",
+    "1.21.1"
+  ],
+  "loaders": [
+    "Forge",
+    "NeoForge"
+  ],
+  "guides": [
+    {
+      "file": "GETTING_STARTED.md",
+      "slug": "immersive-enchantment-getting-started",
+      "title": "Immersive Enchantment: Getting Started",
+      "nav_title": "Getting Started",
+      "section": "players",
+      "order": 1,
+      "summary": "Platform requirements for Forge 1.20.1 and NeoForge 1.21.1, Living Grimoire and rune-binding controls, advancements, and a step-by-step first ritual walkthrough."
+    },
+    {
+      "file": "ENCHANTING_RITUALS.md",
+      "slug": "immersive-enchantment-enchanting-rituals",
+      "title": "Immersive Enchantment: Enchanting Rituals",
+      "nav_title": "Enchanting Rituals",
+      "section": "players",
+      "order": 2,
+      "summary": "How taps, holds, chords, timing windows, complexity tiers, score weights, arcane value retention, primary protection, and failure costs work."
+    },
+    {
+      "file": "ANVIL_AND_GRINDSTONE.md",
+      "slug": "immersive-enchantment-rune-stitching",
+      "title": "Immersive Enchantment: Books, Anvils & Grindstones",
+      "nav_title": "Books, Anvils & Grindstones",
+      "section": "players",
+      "order": 3,
+      "summary": "Enchanting books at the Living Grimoire, upgrading Frayed or Weak bindings on anvils, resetting gear on grindstones, and 1.3.0 retirement of 1.2.0 Rune Stitching."
+    },
+    {
+      "file": "WORKSTATIONS_AND_ACCESSIBILITY.md",
+      "slug": "immersive-enchantment-workstations-and-accessibility",
+      "title": "Immersive Enchantment: Living Grimoire & Accessibility",
+      "nav_title": "Living Grimoire & Accessibility",
+      "section": "players",
+      "order": 4,
+      "summary": "World-space table landmarks, camera choreography and obstruction fallbacks, classic Radial and Lanes screen modes, /ritualpractice rehearsal, and accessibility options."
+    },
+    {
+      "file": "COMMANDS.md",
+      "slug": "immersive-enchantment-commands",
+      "title": "Immersive Enchantment: Commands & Permissions",
+      "nav_title": "Commands",
+      "section": "pack-makers",
+      "order": 5,
+      "summary": "Client /ritualpractice rehearsal command, operator /immersiveenchanting diagnostic and session-control commands, and the bypass permission node."
+    },
+    {
+      "file": "CONFIGURATION.md",
+      "slug": "immersive-enchantment-configuration",
+      "title": "Immersive Enchantment: Configuration",
+      "nav_title": "Configuration",
+      "section": "pack-makers",
+      "order": 6,
+      "summary": "Complete reference for immersive_enchanting-server.toml and immersive_enchanting-client.toml options, defaults, valid bounds, and modpack presets."
+    },
+    {
+      "file": "PACK_AUTHORS.md",
+      "slug": "immersive-enchantment-pack-authors",
+      "title": "Immersive Enchantment: Pack Authors & Datapacks",
+      "nav_title": "Pack Authors",
+      "section": "pack-makers",
+      "order": 7,
+      "summary": "Datapack schemas for enchantment_profiles and pattern_sets, all 15 built-in motifs, fuel tags across Forge and NeoForge, bundled profiles, and resource-pack assets."
+    },
+    {
+      "file": "COMPATIBILITY.md",
+      "slug": "immersive-enchantment-compatibility",
+      "title": "Immersive Enchantment: Compatibility & Java API",
+      "nav_title": "Compatibility & API",
+      "section": "pack-makers",
+      "order": 8,
+      "summary": "Forge 1.20.1 vs NeoForge 1.21.1 parity, multiplayer protocol 3 sync and observer privacy, Easy Magic and Apotheosis/Apothic Enchanting support, upgrades, and Java SPI."
+    },
+    {
+      "file": "FAQ.md",
+      "slug": "immersive-enchantment-faq",
+      "title": "Immersive Enchantment: FAQ & Troubleshooting",
+      "nav_title": "FAQ & Troubleshooting",
+      "section": "players",
+      "order": 9,
+      "summary": "Answers for binding outcomes, abandonment costs, camera fallback, keybind warnings, 1.2-to-1.3 upgrades, Apotheosis infusions, and bug-report diagnostics."
+    }
+  ]
+}

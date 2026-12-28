@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="immersive_enchanting_smoketest"
+version="${mod_version}"
+displayName="Immersive Enchantment Smoke Test Agent"
+authors="Otectus"
+description='''
+Test-only agent. Inert unless -Dimmersive_enchanting.smoketest.output is set. Never ship this.
+'''
+
+[[dependencies.immersive_enchanting_smoketest]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.immersive_enchanting_smoketest]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.immersive_enchanting_smoketest]]
+    modId="immersive_enchanting"
+    type="required"
+    versionRange="[${mod_version},)"
+    ordering="AFTER"
+    side="BOTH"
